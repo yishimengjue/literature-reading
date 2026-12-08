@@ -1,11 +1,13 @@
 import { mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
 const out = resolve(root, 'dist');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const rows = JSON.parse(read('content/charging.json'));
+const styleVersion = createHash('sha256').update(read('src/assets/style.css')).digest('hex').slice(0, 10);
 const links = [
   ['home', 'index.html', '概览'],
   ['tdgcn', 'papers/tdgcn.html', '01 / 交通流预测'],
@@ -44,10 +46,10 @@ for (const [id, path] of links) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${meta[id][1]}">
-  <meta name="theme-color" content="#f4f3ec">
+  <meta name="theme-color" content="#ffffff">
   <title>${meta[id][0]}${id === 'home' ? '' : ' · 文献阅读'}</title>
-  <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/style.css">
+  <link rel="icon" href="${prefix}assets/favicon.svg?v=${styleVersion}" type="image/svg+xml">
+  <link rel="stylesheet" href="${prefix}assets/style.css?v=${styleVersion}">
   <script type="module" src="${prefix}assets/site.mjs"></script>
 </head>
 <body class="page-${id}">

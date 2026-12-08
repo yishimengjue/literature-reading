@@ -6,6 +6,16 @@ import { resolve, dirname } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const pages = ['index.html', 'papers/tdgcn.html', 'papers/context-parroting.html', 'charging-horizons.html'];
 
+test('the site and diagrams use the requested blue-and-white palette', () => {
+  const css = readFileSync(resolve(root, 'src/assets/style.css'), 'utf8');
+  assert.ok(css.includes('--paper:#ffffff'), 'The page background must be white');
+  assert.ok(css.includes('--primary:#2563eb'), 'The primary accent must be blue');
+  for (const file of ['src/assets/style.css', 'src/assets/favicon.svg', 'src/pages/home.html', 'src/pages/parrot.html', 'scripts/build.mjs']) {
+    const source = readFileSync(resolve(root, file), 'utf8');
+    assert.doesNotMatch(source, /#(?:f4f3ec|234a3f|a34d2d|fbfaf6|e7ede4|f4e9df)\b/i, file);
+  }
+});
+
 test('reduced-motion preference disables smooth anchor scrolling', () => {
   const css = readFileSync(resolve(root, 'src/assets/style.css'), 'utf8');
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*html\s*\{\s*scroll-behavior:\s*auto/);
@@ -32,7 +42,7 @@ test('relative links and assets resolve under a project Pages prefix', () => {
       const target = match[1];
       if (/^(https?:|mailto:|data:|#)/.test(target)) continue;
       assert.ok(!target.startsWith('/'), `Root-absolute link: ${target}`);
-      assert.ok(existsSync(resolve(dirname(path), target.split('#')[0])), `${page}: ${target}`);
+      assert.ok(existsSync(resolve(dirname(path), target.split(/[?#]/)[0])), `${page}: ${target}`);
     }
   }
 });

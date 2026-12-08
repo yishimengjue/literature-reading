@@ -20,12 +20,12 @@
         <div class="diagram-label">MATCH → COPY → FORECAST</div>
         <svg class="wave-diagram" viewBox="0 0 740 164" role="img" aria-labelledby="parrot-graph-title">
           <title id="parrot-graph-title">用末尾查询片段寻找相似历史片段，再复制历史后续作为预测。曲线仅作示意。</title>
-          <rect x="72" y="30" width="92" height="92" fill="#e7ede4"/><rect x="164" y="30" width="112" height="92" fill="#f0dfd2"/><rect x="420" y="30" width="92" height="92" fill="#e7ede4"/>
-          <path d="M16 80H720M512 21V128" stroke="#c1cbbd" stroke-width="1" stroke-dasharray="4 4"/>
-          <path d="M16 89L42 68L72 89L89 83L109 45L129 105L145 75L164 82L184 60L204 51L221 97L242 80L260 98L278 79L303 64L332 85L359 49L381 81L400 60L420 90L437 84L457 47L477 104L493 76L512 82" fill="none" stroke="#234a3f" stroke-width="2.5"/>
-          <path d="M512 82L532 60L552 51L569 97L590 80L608 98L626 79" fill="none" stroke="#a34d2d" stroke-width="3" stroke-dasharray="5 4"/>
-          <path d="M216 21Q387 -12 569 21" fill="none" stroke="#a34d2d" stroke-width="1"/>
-          <text class="copy-label" x="350" y="21" fill="#a34d2d" font-size="10">复制后续</text><g class="svg-desktop-label"><text x="75" y="145" fill="#234a3f" font-size="11">历史相似片段</text><text x="177" y="145" fill="#a34d2d" font-size="11">它后来的走势</text><text x="425" y="145" fill="#234a3f" font-size="11">当前查询片段</text><text x="542" y="145" fill="#a34d2d" font-size="11">预测</text></g><g class="svg-mobile-label" fill="#234a3f"><text x="76" y="150">历史</text><text x="183" y="150" fill="#a34d2d">后续</text><text x="430" y="150">当前</text><text x="548" y="150" fill="#a34d2d">预测</text></g>
+          <rect x="72" y="30" width="92" height="92" fill="#eff6ff"/><rect x="164" y="30" width="112" height="92" fill="#dbeafe"/><rect x="420" y="30" width="92" height="92" fill="#eff6ff"/>
+          <path d="M16 80H720M512 21V128" stroke="#c3d5ed" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M16 89L42 68L72 89L89 83L109 45L129 105L145 75L164 82L184 60L204 51L221 97L242 80L260 98L278 79L303 64L332 85L359 49L381 81L400 60L420 90L437 84L457 47L477 104L493 76L512 82" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <path d="M512 82L532 60L552 51L569 97L590 80L608 98L626 79" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="5 4"/>
+          <path d="M216 21Q387 -12 569 21" fill="none" stroke="#1d4ed8" stroke-width="1"/>
+          <text class="copy-label" x="350" y="21" fill="#1d4ed8" font-size="10">复制后续</text><g class="svg-desktop-label"><text x="75" y="145" fill="#2563eb" font-size="11">历史相似片段</text><text x="177" y="145" fill="#1d4ed8" font-size="11">它后来的走势</text><text x="425" y="145" fill="#2563eb" font-size="11">当前查询片段</text><text x="542" y="145" fill="#1d4ed8" font-size="11">预测</text></g><g class="svg-mobile-label" fill="#2563eb"><text x="76" y="150">历史</text><text x="183" y="150" fill="#1d4ed8">后续</text><text x="430" y="150">当前</text><text x="548" y="150" fill="#1d4ed8">预测</text></g>
         </svg>
         <div class="flow"><div class="flow-node"><span class="node-index">01</span><strong>取末尾 D 个点</strong><small>作为“现在长什么样”的查询</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span class="node-index">02</span><strong>找历史最近邻</strong><small>比较等长片段的欧氏距离</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node primary"><span class="node-index">03</span><strong>复制匹配后的走势</strong><small>长度不足时，循环重复该后续序列</small></div></div>
         <figcaption>根据原文 Algorithm 1 重绘，曲线为示意，不是实验数据。搜索排除末尾附近的 D 个候选片段。<a href="https://arxiv.org/html/2505.11349v3#S3">查看方法原文 ↗</a></figcaption>

@@ -31,6 +31,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.mjs':
         assert.equal(response.status(), 200, target);
         assert.equal(await page.locator('h1').count(), 1);
         assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
+        assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)');
+        assert.equal(await page.locator('h1 em').evaluate(el => getComputedStyle(el).color), target.includes('parroting') ? 'rgb(29, 78, 216)' : 'rgb(37, 99, 235)');
         assert.equal(await page.locator('nav.main-nav [aria-current="page"]').count(), 1);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name} overflow: ${target}`);
         assert.equal(await page.locator('main').innerText().then(t => t.includes('{{')), false);
