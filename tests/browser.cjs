@@ -32,13 +32,15 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.mjs':
         assert.equal(await page.locator('h1').count(), 1);
         assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
         assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)');
-        assert.equal(await page.locator('h1 em').evaluate(el => getComputedStyle(el).color), target.includes('parroting') ? 'rgb(29, 78, 216)' : 'rgb(37, 99, 235)');
+        assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el).color), 'rgb(37, 99, 235)');
+        assert.equal(await page.locator('nav.main-nav a').count(), 3);
+        assert.doesNotMatch(await page.locator('main').innerText(), /[？?]|阅读目录|概览/);
         assert.equal(await page.locator('nav.main-nav [aria-current="page"]').count(), 1);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name} overflow: ${target}`);
         assert.equal(await page.locator('main').innerText().then(t => t.includes('{{')), false);
         await page.screenshot({ path: path.join(screenshotDir, `${name}-${path.basename(target, '.html')}.png`), fullPage: true });
         if (target.includes('parroting')) {
-          await page.getByText('理论只需看懂一个公式', { exact: true }).click();
+          await page.getByText('理论关系', { exact: true }).click();
           assert.ok(await page.locator('.formula').isVisible());
         }
       }

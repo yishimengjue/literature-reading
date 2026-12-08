@@ -1,23 +1,20 @@
 <section class="hero">
-  <div class="eyebrow">PAPER 02 / CONTEXT PARROTING</div>
-  <h1>不训练，<br><em>复制历史</em>也能预测？</h1>
-  <p class="lede">在历史里找到与现在最像的一段，把它后面的走势接过来。这个简单策略，成为多种时序基础模型难以击败的基线。</p>
-  <div class="meta-line"><span>Yuanzhao Zhang · William Gilpin</span><span>2025 首发 / 本页核对 v3 · 2026.03.29</span><a href="https://arxiv.org/html/2505.11349v3" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></div>
+  <h1 lang="en">Context parroting: A simple but tough-to-beat baseline for foundation models in scientific machine learning</h1>
+  <p class="lede">检索相似历史片段，复制其后续轨迹，作为无需训练的预测基线。</p>
+  <div class="meta-line"><span>Yuanzhao Zhang · William Gilpin</span><span>2025 首发 · 核对 v3（2026-03-29）</span><a href="https://arxiv.org/html/2505.11349v3" target="_blank" rel="noopener noreferrer">论文原文 ↗</a></div>
 </section>
-<div class="hero-rule"><span>Context parroting: A simple but tough-to-beat baseline for foundation models in scientific machine learning</span><span>约 4 分钟</span></div>
 <div class="article-layout">
-  <nav class="toc" aria-label="本文目录"><span class="section-kicker">ON THIS PAGE</span><a href="#idea">01 / 核心内容</a><a href="#framework">02 / 方法图解</a><a href="#contribution">03 / 核心贡献</a><a href="#results">04 / 实验与边界</a><a href="#sources">05 / 继续阅读</a></nav>
+  <nav class="toc" aria-label="本文目录"><a href="#idea">核心内容</a><a href="#framework">方法框架</a><a href="#contribution">贡献</a><a href="#results">实验与局限</a><a href="#sources">来源</a></nav>
   <article class="article-content">
     <section class="reading-section" id="idea">
-      <div class="section-heading"><span class="section-index">01</span><h2>先记住这一个问题</h2></div>
-      <p class="lead-statement">如果<strong>检索并复制已有轨迹</strong>就能预测得很好，大模型的高分究竟说明了什么？</p>
-      <p class="body-copy">作者研究“零样本预测”：给出一小段系统历史，不告知物理方程，也不针对这个系统重新训练。对象主要是混沌动力系统，不是电力负荷。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S1">[§1]</a></p>
-      <div class="quick-facts"><div class="quick-fact"><span class="label">主基准</span><strong>135</strong><span>个低维混沌系统</span></div><div class="quick-fact"><span class="label">主实验预测</span><strong>300 步</strong><span>10个Lyapunov时间，非10天</span></div><div class="quick-fact"><span class="label">方法训练</span><strong>无需</strong><span>只检索当前提供的历史</span></div></div>
+      <div class="section-heading"><h2>核心内容</h2></div>
+      <p class="lead-statement"><strong>复制相似历史</strong>在多种动力系统预测中表现很强，说明高分不一定代表模型学到了物理规律。</p>
+      <p class="body-copy">任务为零样本预测：只提供历史轨迹，不告知系统方程，也不针对该系统训练。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S1">[§1]</a></p>
+      <div class="quick-facts"><div class="quick-fact"><span class="label">主基准</span><strong>135</strong><span>个低维混沌系统</span></div><div class="quick-fact"><span class="label">主实验预测</span><strong>300 步</strong><span>10个Lyapunov时间，非10天</span></div><div class="quick-fact"><span class="label">训练需求</span><strong>无需</strong><span>仅检索给定历史</span></div></div>
     </section>
     <section class="reading-section" id="framework">
-      <div class="section-heading"><span class="section-index">02</span><h2>找相似，然后接着抄</h2></div>
+      <div class="section-heading"><h2>方法框架</h2></div>
       <figure class="diagram" aria-label="上下文复读框架图">
-        <div class="diagram-label">MATCH → COPY → FORECAST</div>
         <svg class="wave-diagram" viewBox="0 0 740 164" role="img" aria-labelledby="parrot-graph-title">
           <title id="parrot-graph-title">用末尾查询片段寻找相似历史片段，再复制历史后续作为预测。曲线仅作示意。</title>
           <rect x="72" y="30" width="92" height="92" fill="#eff6ff"/><rect x="164" y="30" width="112" height="92" fill="#dbeafe"/><rect x="420" y="30" width="92" height="92" fill="#eff6ff"/>
@@ -27,27 +24,26 @@
           <path d="M216 21Q387 -12 569 21" fill="none" stroke="#1d4ed8" stroke-width="1"/>
           <text class="copy-label" x="350" y="21" fill="#1d4ed8" font-size="10">复制后续</text><g class="svg-desktop-label"><text x="75" y="145" fill="#2563eb" font-size="11">历史相似片段</text><text x="177" y="145" fill="#1d4ed8" font-size="11">它后来的走势</text><text x="425" y="145" fill="#2563eb" font-size="11">当前查询片段</text><text x="542" y="145" fill="#1d4ed8" font-size="11">预测</text></g><g class="svg-mobile-label" fill="#2563eb"><text x="76" y="150">历史</text><text x="183" y="150" fill="#1d4ed8">后续</text><text x="430" y="150">当前</text><text x="548" y="150" fill="#1d4ed8">预测</text></g>
         </svg>
-        <div class="flow"><div class="flow-node"><span class="node-index">01</span><strong>取末尾 D 个点</strong><small>作为“现在长什么样”的查询</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span class="node-index">02</span><strong>找历史最近邻</strong><small>比较等长片段的欧氏距离</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node primary"><span class="node-index">03</span><strong>复制匹配后的走势</strong><small>长度不足时，循环重复该后续序列</small></div></div>
-        <figcaption>根据原文 Algorithm 1 重绘，曲线为示意，不是实验数据。搜索排除末尾附近的 D 个候选片段。<a href="https://arxiv.org/html/2505.11349v3#S3">查看方法原文 ↗</a></figcaption>
+        <div class="flow"><div class="flow-node"><span class="node-index">01</span><strong>提取查询</strong><small>取末尾 D 个点</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span class="node-index">02</span><strong>匹配历史</strong><small>按欧氏距离找最近邻片段</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node primary"><span class="node-index">03</span><strong>复制后续</strong><small>长度不足时循环重复</small></div></div>
+        <figcaption>据 Algorithm 1 重绘，曲线为示意。搜索排除末尾附近的 D 个候选片段。<a href="https://arxiv.org/html/2505.11349v3#S3">[§3]</a></figcaption>
       </figure>
-      <p class="body-copy">为什么不是纯碰运气？混沌轨迹虽然不严格重复，但可能再次接近过去的状态。一段连续历史可帮助区分当前状态；找到相近状态，就有机会借用它接下来的演化。</p>
+      <p class="body-copy">混沌轨迹不严格重复，但会接近历史状态。匹配连续片段可找到相近状态，并借用其后续演化。</p>
     </section>
     <section class="reading-section" id="contribution">
-      <div class="section-heading"><span class="section-index">03</span><h2>贡献不在复杂算法</h2></div>
-      <div class="contribution-grid"><div class="contribution"><span class="mini-label">BASELINE / 强基线</span><h3>先击败“直接复制”</h3><p>用低成本方法检验基础模型是否充分利用历史。好成绩不一定来自学到了物理规律。</p><p class="verdict">价值在实证与评估视角</p></div><div class="contribution"><span class="mini-label">DIAGNOSIS / 能力诊断</span><h3>看见均值回归</h3><p>部分模型越预测越平，振荡逐渐消失；复制真实历史反而保留了部分动力学结构。</p><p class="verdict">行为观察，不是完整因果证明</p></div><div class="contribution"><span class="mini-label">THEORY / 几何解释</span><h3>上下文为何越长越好</h3><p>历史越多，相似状态越容易找到。误差改善速度与吸引子的有效维度有关。</p><p class="verdict">经典几何思想与新现象连接</p></div></div>
-      <details class="detail-block"><summary>理论只需看懂一个公式</summary><div class="detail-body"><div class="formula">e(L) ∝ L<sup>−1/d<sub>cor</sub></sup></div><p class="formula-note">L：历史长度 · e：一步预测误差 · d<sub>cor</sub>：吸引子相关维数</p><p>在遍历性、充分采样等假设下，最近邻距离随样本量增加而缩小。有效维数越高，增加同样的历史数据，改善越慢。这里的维数不是查询长度 D，也不是原始变量个数。<a href="https://arxiv.org/html/2505.11349v3#S5.SS2">[§5.2]</a></p><p>作者承认经典非线性预测已有类似 scaling law。新意主要是把这种解释与基础模型的 in-context scaling 现象联系起来，而非首创最近邻几何规律。</p></div></details>
-      <div class="takeaway"><strong>阅读判断：</strong>这是一篇“强基线 + 能力诊断 + 理论联系”的论文，不是新架构论文。与 Transformer 归纳头的关联主要是机制类比，未通过内部电路干预证明模型都在复读。</div>
+      <div class="section-heading"><h2>贡献</h2></div>
+      <div class="contribution-grid"><div class="contribution"><h3>建立强基线</h3><p>以低成本检索方法，对照基础模型的零样本预测能力。</p></div><div class="contribution"><h3>识别失败模式</h3><p>部分模型的长程预测收敛到均值，逐渐丢失振荡结构。</p></div><div class="contribution"><h3>解释上下文缩放规律</h3><p>用最近邻距离和吸引子维数，解释历史增长带来的误差下降。</p></div></div>
+      <details class="detail-block"><summary>理论关系</summary><div class="detail-body"><div class="formula">e(L) ∝ L<sup>−1/d<sub>cor</sub></sup></div><p class="formula-note">L：历史长度 · e：一步误差 · d<sub>cor</sub>：吸引子相关维数</p><p>在遍历性与充分采样等假设下，历史越长，最近邻距离越小；维数越高，改善越慢。相关维数不同于查询长度 D。<a href="https://arxiv.org/html/2505.11349v3#S5.SS2">[§5.2]</a></p></div></details>
+      <div class="takeaway"><strong>评价：</strong>价值主要在实证诊断与理论联系。最近邻预测和相似缩放规律已有经典先例；与归纳头的联系是机制类比，不是内部电路的因果证明。</div>
     </section>
     <section class="reading-section" id="results">
-      <div class="section-heading"><span class="section-index">04</span><h2>它赢在哪，又没证明什么？</h2></div>
-      <table class="comparison"><thead><tr><th scope="col">实验</th><th scope="col">可以得出的结论</th></tr></thead><tbody><tr><td>135个混沌系统</td><td>在测试设定下，短期误差与长期吸引子重建表现强。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S5.SS1">[图2]</a></td></tr><tr><td>更长的历史</td><td>复读持续获益；短上下文下，Chronos可以更好。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S5.SS1">[图4]</a></td></tr><tr><td>流体、心电、电路、振子</td><td>在表1–3各任务各指标中均列前三，不是全部第一。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S5.SS3">[§5.3]</a></td></tr></tbody></table>
-      <details class="detail-block"><summary>“预测300步”与“长期结构准确”有什么不同？</summary><div class="detail-body"><p>主实验每个Lyapunov时间采样30点，预测300点；Lyapunov时间是混沌误差显著增长的特征时间，不能换算成统一的小时或天。</p><p>混沌误差会累积，因此长程不能只看每个点是否对上。论文也看状态分布与功率谱。图3预测10,000点主要用于检验长期结构，不表示逐点准确预测10,000步。扩展任务表1、2报告50步MAE/MSE。</p></div></details>
-      <div class="takeaway warn"><strong>边界：</strong>非平稳变化、短历史和高有效维度会带来挑战；复制出的长程序列本质上周期重复。它能拟合部分统计特征，不等于真正学会了物理方程，更不意味着基础模型应该被替代。</div>
+      <div class="section-heading"><h2>实验与局限</h2></div>
+      <table class="comparison"><thead><tr><th scope="col">实验</th><th scope="col">结果</th></tr></thead><tbody><tr><td>135个混沌系统</td><td>在测试设定下，短期误差与长期吸引子重建优于所测基础模型。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S5.SS1">[图2]</a></td></tr><tr><td>上下文长度</td><td>复读随历史增长改善；短历史下，Chronos可以更好。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S5.SS1">[图4]</a></td></tr><tr><td>流体、心电、电路、振子</td><td>表1–3各任务各指标均列前三，并非全部第一。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S5.SS3">[§5.3]</a></td></tr></tbody></table>
+      <div class="takeaway warn"><strong>局限：</strong>短历史、非平稳变化与高有效维度会削弱匹配效果。长期输出周期重复，统计特征接近不等于学会物理方程。</div>
+      <details class="detail-block"><summary>预测窗口与评价指标</summary><div class="detail-body"><p>主实验预测300点，即10个Lyapunov时间。Lyapunov时间描述混沌误差增长的特征尺度，不能统一换算为小时或天。</p><p>图3的10,000点预测用于检验功率谱等长期统计性质，不表示逐点准确。扩展任务表1、2报告50步MAE/MSE。</p></div></details>
     </section>
     <section class="reading-section" id="sources">
-      <div class="section-heading"><span class="section-index">05</span><h2>只重读这三处就够了</h2></div>
-      <ul class="source-list"><li><a href="https://arxiv.org/html/2505.11349v3#S3" target="_blank" rel="noopener noreferrer">§3 / Algorithm 1：方法究竟有多简单 ↗</a><small>理解最近邻片段、查询长度与循环复制。</small></li><li><a href="https://arxiv.org/html/2505.11349v3#S5" target="_blank" rel="noopener noreferrer">§5：强基线、短上下文例外与scaling law ↗</a><small>将实验发现与作者的解释分开看。</small></li><li><a href="https://arxiv.org/html/2505.11349v3#S6" target="_blank" rel="noopener noreferrer">§6：不是替代模型，而是改进评估 ↗</a><small>更有区分力的任务包括未观测参数推断、未见分岔区间泛化。</small></li></ul>
+      <div class="section-heading"><h2>来源</h2></div>
+      <ul class="source-list"><li><a href="https://arxiv.org/html/2505.11349v3#S3" target="_blank" rel="noopener noreferrer">§3：算法 ↗</a></li><li><a href="https://arxiv.org/html/2505.11349v3#S5" target="_blank" rel="noopener noreferrer">§5：实验与缩放规律 ↗</a></li><li><a href="https://arxiv.org/html/2505.11349v3#S6" target="_blank" rel="noopener noreferrer">§6：局限与后续方向 ↗</a></li></ul>
     </section>
-    <a class="next-reading" href="{{ROOT}}charging-horizons.html"><span><small>NEXT / 03</small>回到充电负荷：究竟预测多久？</span><span aria-hidden="true">→</span></a>
   </article>
 </div>

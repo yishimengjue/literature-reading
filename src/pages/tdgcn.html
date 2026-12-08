@@ -1,56 +1,47 @@
 <section class="hero">
-  <div class="eyebrow">PAPER 01 / TRAFFIC FORECASTING</div>
-  <h1>不只看刚刚发生的，<br>也看<em>周期里发生的。</em></h1>
-  <p class="lede">T-DGCN：把历史周期特征和实时变化结合起来，再同时建模时间与空间关系，预测未来的交通流。</p>
-  <div class="meta-line"><span>Peiyu Li 等</span><span>IET Intelligent Transport Systems · 2025</span><a href="https://doi.org/10.1049/itr2.70111" target="_blank" rel="noopener noreferrer">论文原文 ↗</a></div>
-  <aside class="availability"><strong>阅读范围：摘要级核验</strong><span>出版社全文访问受限。本页依据出版商提交的摘要，不推测具体网络层序、日/周输入窗口或消融结果。下图是概念框架，不是完整实现图。</span></aside>
+  <h1 lang="en">Traffic Flow Prediction Model Based on Transformer and Dynamic Graph Convolutional Networks</h1>
+  <p class="lede">T-DGCN 融合历史周期特征与实时变化，联合建模时间依赖和空间关联。</p>
+  <div class="meta-line"><span>Peiyu Li 等 · IET Intelligent Transport Systems · 2025</span><a href="https://doi.org/10.1049/itr2.70111" target="_blank" rel="noopener noreferrer">论文原文 ↗</a></div>
+  <aside class="availability"><strong>摘要级核验</strong><span>全文访问受限。网络结构细节、历史窗口和消融结果未核实。</span></aside>
 </section>
-<div class="hero-rule"><span>Traffic Flow Prediction Model Based on Transformer and Dynamic Graph Convolutional Networks</span><span>约 3 分钟</span></div>
 <div class="article-layout">
-  <nav class="toc" aria-label="本文目录"><span class="section-kicker">ON THIS PAGE</span><a href="#idea">01 / 核心问题</a><a href="#framework">02 / 框架图</a><a href="#contribution">03 / 贡献在哪里</a><a href="#results">04 / 结果与边界</a><a href="#sources">05 / 来源</a></nav>
+  <nav class="toc" aria-label="本文目录"><a href="#idea">核心内容</a><a href="#framework">方法框架</a><a href="#contribution">贡献</a><a href="#results">实验结果</a><a href="#sources">来源</a></nav>
   <article class="article-content">
     <section class="reading-section" id="idea">
-      <div class="section-heading"><span class="section-index">01</span><h2>它想补上什么？</h2></div>
-      <p class="lead-statement">交通流不仅取决于<strong>最近发生了什么</strong>，也有历史周期规律。作者认为，已有方法对这部分周期信息关注不足。</p>
-      <p class="body-copy">可以这样理解：早高峰的交通流既有熟悉的周期，也会受到当前路况影响。这是帮助理解的例子，不代表论文使用了某种特定“相似日”算法。作者的明确做法是结合历史周期特征与实时动态变化。<a class="source-link" href="#sources">[摘要]</a></p>
-      <div class="quick-facts"><div class="quick-fact"><span class="label">研究对象</span><strong>交通流</strong><span>不是电动汽车充电负荷</span></div><div class="quick-fact"><span class="label">预测时长</span><strong>15–60</strong><span>分钟：15 / 30 / 60</span></div><div class="quick-fact"><span class="label">实验数据</span><strong>2 组</strong><span>PeMSD4 · PeMSD8</span></div></div>
+      <div class="section-heading"><h2>核心内容</h2></div>
+      <p class="lead-statement">利用<strong>历史周期规律与当前变化</strong>，预测不同位置的交通流。</p>
+      <div class="quick-facts"><div class="quick-fact"><span class="label">研究对象</span><strong>交通流</strong><span>非充电负荷</span></div><div class="quick-fact"><span class="label">预测时长</span><strong>15–60</strong><span>分钟：15 / 30 / 60</span></div><div class="quick-fact"><span class="label">数据集</span><strong>PeMS</strong><span>PeMSD4 · PeMSD8</span></div></div>
     </section>
     <section class="reading-section" id="framework">
-      <div class="section-heading"><span class="section-index">02</span><h2>一张图看懂思路</h2></div>
+      <div class="section-heading"><h2>方法框架</h2></div>
       <figure class="diagram" aria-label="T-DGCN摘要概念框架">
-        <div class="diagram-label">INPUT → SPATIO-TEMPORAL MODELING → FORECAST</div>
         <div class="flow">
           <div class="input-stack"><div class="input-chip">历史周期特征</div><div class="input-chip">实时动态变化</div></div>
           <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="flow-node primary"><strong>时间依赖</strong><small>Transformer<br>自注意力机制</small><strong>＋ 空间关系</strong><small>动态图卷积网络</small></div>
+          <div class="flow-node primary"><strong>Transformer</strong><small>捕获时间依赖</small><strong>动态图卷积</strong><small>提取空间特征</small></div>
           <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="flow-node"><strong>未来交通流</strong><small>15 / 30 / 60 分钟<br>多个预测时长</small></div>
+          <div class="flow-node"><strong>交通流预测</strong><small>15 / 30 / 60 分钟</small></div>
         </div>
-        <figcaption>依据摘要重绘。中央框表示两类建模能力的组合，不表示并联、串联或具体融合算子；这些实现细节尚未从全文核实。</figcaption>
+        <figcaption>依据摘要重绘。图中不表达模块的具体层序或融合算子。</figcaption>
       </figure>
-      <div class="two-columns"><div class="definition"><h3>时间：哪些历史时刻值得参考？</h3><p>Transformer 的自注意力捕获序列中的时间依赖，避免只盯着最近一个点。</p></div><div class="definition"><h3>空间：不同位置之间如何关联？</h3><p>动态图卷积提取空间特征。动态图的生成公式和具体更新规则，摘要未提供。</p></div></div>
     </section>
     <section class="reading-section" id="contribution">
-      <div class="section-heading"><span class="section-index">03</span><h2>主要在哪下功夫？</h2></div>
+      <div class="section-heading"><h2>贡献</h2></div>
       <div class="contribution-grid">
-        <div class="contribution"><span class="mini-label">DATA / 信息利用</span><h3>把周期历史纳入预测</h3><p>研究切口是历史周期特征与当前动态的结合，而非仅强调更复杂的时空模型。</p><p class="verdict">作者摘要明确强调</p></div>
-        <div class="contribution"><span class="mini-label">MODEL / 联合建模</span><h3>时间与空间一起看</h3><p>用 Transformer 捕获时间依赖，用动态图卷积提取空间特征。</p><p class="verdict">组合思路已核实，细节未核实</p></div>
-        <div class="contribution"><span class="mini-label">EVIDENCE / 实验支持</span><h3>两个路网、多种时长</h3><p>在两个真实高速公路数据集上报告预测误差改善，覆盖15、30、60分钟。</p><p class="verdict">目前仅核实摘要报告值</p></div>
+        <div class="contribution"><h3>历史特征利用</h3><p>将周期特征与实时动态结合，补充近期轨迹提供的信息。</p></div>
+        <div class="contribution"><h3>时空联合建模</h3><p>结合 Transformer 的时间建模与动态图卷积的空间建模。</p></div>
+        <div class="contribution"><h3>多时长验证</h3><p>在两个高速公路数据集上报告预测误差下降。</p></div>
       </div>
-      <div class="takeaway"><strong>阅读判断：</strong>从摘要看，重点在“历史信息利用与时空模块组合”。不能仅凭模型名称认定它发明了新 Transformer 或新图卷积，也不能在没读消融实验时断言哪一模块贡献最大。</div>
+      <div class="takeaway"><strong>评价：</strong>摘要体现的重点是历史信息利用与模型组合，尚不足以判断底层算法的新颖性或各模块的独立贡献。</div>
     </section>
     <section class="reading-section" id="results">
-      <div class="section-heading"><span class="section-index">04</span><h2>结果怎么读，才不过度？</h2></div>
-      <table class="comparison"><caption class="section-kicker" style="text-align:left;margin-bottom:12px">作者摘要报告的平均误差降幅</caption><thead><tr><th scope="col">数据集</th><th scope="col">MAE 降幅</th><th scope="col">RMSE 降幅</th></tr></thead><tbody><tr><td>PeMSD4</td><td>12.9%</td><td>5.2%</td></tr><tr><td>PeMSD8</td><td>8.8%</td><td>5.7%</td></tr></tbody></table>
-      <p class="body-copy">MAE 是平均绝对误差；RMSE 对大误差更敏感。两者越小越好。<strong>具体比较基准与逐时长结果尚未核实</strong>，不能把上述百分比解释成“相对所有模型都提升这么多”。</p>
-      <details class="detail-block"><summary>哪些细节仍需阅读全文确认？</summary><div class="detail-body"><p>历史片段如何选取，是否分日/周周期，输入多长；动态图怎样构建，时间与空间模块怎样排列；各模块消融、训练划分以及指标降幅的具体对照模型。本页不为这些空缺补写答案。</p></div></details>
-      <div class="takeaway warn"><strong>迁移到充电负荷研究的启发：</strong>可以考虑近期变化与周期历史是否互补；但这是我们的研究启发，交通流实验不能直接证明这种组合对充电负荷有效。</div>
+      <div class="section-heading"><h2>实验结果</h2></div>
+      <table class="comparison"><caption class="section-kicker" style="text-align:left;margin-bottom:12px">摘要报告的平均误差降幅；具体比较基准未核实</caption><thead><tr><th scope="col">数据集</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead><tbody><tr><td>PeMSD4</td><td>↓ 12.9%</td><td>↓ 5.2%</td></tr><tr><td>PeMSD8</td><td>↓ 8.8%</td><td>↓ 5.7%</td></tr></tbody></table>
+      <p class="body-copy">MAE 是平均绝对误差；RMSE 对大误差更敏感。两者越低越好。</p>
     </section>
     <section class="reading-section" id="sources">
-      <div class="section-heading"><span class="section-index">05</span><h2>来源与核验范围</h2></div>
-      <ul class="source-list"><li><a href="https://doi.org/10.1049/itr2.70111" target="_blank" rel="noopener noreferrer">Li 等，T-DGCN 原论文 ↗</a><small>在线发表：2025-11-13。全文网页、PDF、XML在本次访问中均受限。</small></li><li><a href="https://api.crossref.org/works/10.1049/itr2.70111" target="_blank" rel="noopener noreferrer">出版商提交的 Crossref 摘要与元数据 ↗</a><small>本页任务定义、模型概念、数据集与结果数字的直接证据。不是独立实验复现。</small></li></ul>
-      <details class="detail-block"><summary>展开关键原句</summary><div class="detail-body"><blockquote lang="en">“integrating historical periodic features and real-time dynamic variations”</blockquote><blockquote lang="en">“T-DGCN employs the self-attention mechanism of Transformer to capture temporal dependencies and combines dynamic graph convolutional networks to extract spatial features”</blockquote><p>引文连字符已规范化。完整核验记录保存在仓库 research/tdgcn-evidence.json。</p></div></details>
+      <div class="section-heading"><h2>来源</h2></div>
+      <ul class="source-list"><li><a href="https://doi.org/10.1049/itr2.70111" target="_blank" rel="noopener noreferrer">论文原文 ↗</a><small>在线发表：2025-11-13。</small></li><li><a href="https://api.crossref.org/works/10.1049/itr2.70111" target="_blank" rel="noopener noreferrer">出版商提交的摘要与元数据 ↗</a><small>本页方法与结果的核验依据。</small></li></ul>
     </section>
-    <a class="next-reading" href="{{ROOT}}papers/context-parroting.html"><span><small>NEXT / 02</small>如果不训练，只复制历史呢？</span><span aria-hidden="true">→</span></a>
   </article>
 </div>

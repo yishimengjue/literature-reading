@@ -9,10 +9,9 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', 
 const rows = JSON.parse(read('content/charging.json'));
 const styleVersion = createHash('sha256').update(read('src/assets/style.css')).digest('hex').slice(0, 10);
 const links = [
-  ['home', 'index.html', '概览'],
-  ['tdgcn', 'papers/tdgcn.html', '01 / 交通流预测'],
-  ['parrot', 'papers/context-parroting.html', '02 / 上下文复读'],
-  ['charging', 'charging-horizons.html', '03 / 充电负荷文献']
+  ['tdgcn', 'index.html', 'T-DGCN'],
+  ['parrot', 'papers/context-parroting.html', 'Context Parroting'],
+  ['charging', 'charging-horizons.html', '充电负荷预测文献']
 ];
 
 function tableRows() {
@@ -26,16 +25,17 @@ function tableRows() {
 }
 
 const meta = {
-  home: ['文献阅读', '从方法到证据，读懂预测论文。'],
-  tdgcn: ['T-DGCN：交通流预测', '周期历史、时间依赖与动态空间关系如何共同预测交通流。'],
-  parrot: ['Context Parroting：上下文复读', '为什么复制一段历史，能成为基础模型难以击败的预测基线。'],
-  charging: ['充电负荷预测：预测多久？', '逐篇核对电动汽车充电预测论文的采样间隔、预测窗口与原文证据。']
+  tdgcn: ['Traffic Flow Prediction Model Based on Transformer and Dynamic Graph Convolutional Networks', 'T-DGCN：历史周期与实时动态的时空联合预测。'],
+  parrot: ['Context parroting: A simple but tough-to-beat baseline for foundation models in scientific machine learning', '上下文复读：检索相似历史并复制后续轨迹。'],
+  charging: ['充电负荷预测文献', '充电预测论文的目标量、采样间隔与预测窗口。']
 };
 
 mkdirSync(out, { recursive: true });
 cpSync(resolve(root, 'src/assets'), resolve(out, 'assets'), { recursive: true });
 cpSync(resolve(root, 'content/charging.json'), resolve(out, 'charging-evidence.json'));
-for (const [id, path] of links) {
+// Keep the previously published paper URL as an alias of the first page.
+const outputs = [...links, ['tdgcn', 'papers/tdgcn.html']];
+for (const [id, path] of outputs) {
   const prefix = path.includes('/') ? '../' : './';
   let content = read(`src/pages/${id}.html`).replaceAll('{{ROOT}}', prefix)
     .replace('{{PAPER_ROWS}}', tableRows()).replaceAll('{{PAPER_COUNT}}', String(rows.length));
@@ -47,7 +47,7 @@ for (const [id, path] of links) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${meta[id][1]}">
   <meta name="theme-color" content="#ffffff">
-  <title>${meta[id][0]}${id === 'home' ? '' : ' · 文献阅读'}</title>
+  <title>${meta[id][0]} · 文献阅读</title>
   <link rel="icon" href="${prefix}assets/favicon.svg?v=${styleVersion}" type="image/svg+xml">
   <link rel="stylesheet" href="${prefix}assets/style.css?v=${styleVersion}">
   <script type="module" src="${prefix}assets/site.mjs"></script>
@@ -55,12 +55,12 @@ for (const [id, path] of links) {
 <body class="page-${id}">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header"><div class="header-inner">
-    <a class="brand" href="${prefix}index.html"><span class="brand-mark" aria-hidden="true">阅</span><span>文献阅读<small>READING NOTES</small></span></a>
+    <a class="brand" href="${prefix}index.html"><span class="brand-mark" aria-hidden="true">阅</span><span>文献阅读</span></a>
     <nav class="main-nav" aria-label="主导航">${nav}</nav>
     <a class="repo-link" href="https://github.com/yishimengjue/literature-reading" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
   </div></header>
   <main id="main" class="site-main">${content}</main>
-  <footer class="site-footer"><div><a href="${prefix}index.html">文献阅读</a><span>少一点术语，多一点理解。</span></div><p>核验于 2026.12.08 · 独立阅读笔记，非作者官方网站<br>框架图为解读重绘；事实、解读与证据范围分开标注。</p><a href="https://github.com/yishimengjue/literature-reading" target="_blank" rel="noopener noreferrer">源码与研究记录 ↗</a></footer>
+  <footer class="site-footer"><p>核验日期：2026-12-08 · 框架图为解读重绘</p><a href="https://github.com/yishimengjue/literature-reading" target="_blank" rel="noopener noreferrer">源码与研究记录 ↗</a></footer>
 </body>
 </html>`;
   const target = resolve(out, path);
@@ -68,4 +68,4 @@ for (const [id, path] of links) {
   writeFileSync(target, html);
 }
 writeFileSync(resolve(out, '.nojekyll'), '');
-console.log(`Built ${links.length} pages with ${rows.length} verified paper records into dist/.`);
+console.log(`Built ${links.length} reading pages and one legacy alias with ${rows.length} paper records.`);

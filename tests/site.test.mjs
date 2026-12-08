@@ -10,7 +10,7 @@ test('the site and diagrams use the requested blue-and-white palette', () => {
   const css = readFileSync(resolve(root, 'src/assets/style.css'), 'utf8');
   assert.ok(css.includes('--paper:#ffffff'), 'The page background must be white');
   assert.ok(css.includes('--primary:#2563eb'), 'The primary accent must be blue');
-  for (const file of ['src/assets/style.css', 'src/assets/favicon.svg', 'src/pages/home.html', 'src/pages/parrot.html', 'scripts/build.mjs']) {
+  for (const file of ['src/assets/style.css', 'src/assets/favicon.svg', 'src/pages/tdgcn.html', 'src/pages/parrot.html', 'scripts/build.mjs']) {
     const source = readFileSync(resolve(root, file), 'utf8');
     assert.doesNotMatch(source, /#(?:f4f3ec|234a3f|a34d2d|fbfaf6|e7ede4|f4e9df)\b/i, file);
   }
@@ -21,7 +21,7 @@ test('reduced-motion preference disables smooth anchor scrolling', () => {
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*html\s*\{\s*scroll-behavior:\s*auto/);
 });
 
-test('build produces a home page and three independently readable pages', () => {
+test('build preserves all public entry URLs', () => {
   for (const page of pages) {
     assert.ok(existsSync(resolve(root, 'dist', page)), `Missing built page: ${page}`);
     const html = readFileSync(resolve(root, 'dist', page), 'utf8');
@@ -30,6 +30,24 @@ test('build produces a home page and three independently readable pages', () => 
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
     assert.match(html, /<main id="main"/);
     assert.doesNotMatch(html, /\{\{[A-Z_]+\}\}|TODO|TBD/);
+  }
+});
+
+test('the first paper replaces the overview and titles identify the papers', () => {
+  const titles = {
+    'index.html': 'Traffic Flow Prediction Model Based on Transformer and Dynamic Graph Convolutional Networks',
+    'papers/tdgcn.html': 'Traffic Flow Prediction Model Based on Transformer and Dynamic Graph Convolutional Networks',
+    'papers/context-parroting.html': 'Context parroting: A simple but tough-to-beat baseline for foundation models in scientific machine learning',
+    'charging-horizons.html': '充电负荷预测文献'
+  };
+  for (const [page, title] of Object.entries(titles)) {
+    const html = readFileSync(resolve(root, 'dist', page), 'utf8');
+    const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '');
+    assert.equal(heading, title);
+    const nav = html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.equal((nav.match(/<a /g) || []).length, 3);
+    const text = html.replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(text, /概览|阅读目录|少一点术语|先别只数|[？?]/);
   }
 });
 
