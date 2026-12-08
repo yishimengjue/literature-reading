@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-12-08",
+  "translationNote": "Chinese translations added by this reading site; original English wording preserved.",
+  "papers": {
+    "tdgcn": {
+      "source": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "locator": "Publisher-deposited abstract, sentences 3–5",
+      "authors": "Peiyu Li et al.",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licenseEvidence": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "items": [
+        {
+          "original": "To address this, we proposed a Transformer‐based Dynamic Graph Convolutional Network (T‐DGCN), which significantly improves prediction accuracy by integrating historical periodic features and real‐time dynamic variations.",
+          "translation": "为解决这一问题，我们提出了一种基于 Transformer 的动态图卷积网络（T-DGCN），通过融合历史周期特征和实时动态变化，显著提高预测精度。"
+        },
+        {
+          "original": "T‐DGCN employs the self‐attention mechanism of Transformer to capture temporal dependencies and combines dynamic graph convolutional networks to extract spatial features, thereby comprehensively modelling spatiotemporal dynamics.",
+          "translation": "T-DGCN 利用 Transformer 的自注意力机制捕获时间依赖，并结合动态图卷积网络提取空间特征，从而全面建模时空动态。"
+        },
+        {
+          "original": "Experiments on the real highway datasets from California (PeMSD4 and PeMSD8) show that T‐DGCN outperforms state‐of‐the‐art models across multiple time horizons.",
+          "translation": "在加利福尼亚真实高速公路数据集（PeMSD4 和 PeMSD8）上的实验表明，T-DGCN 在多个预测时长下优于当前先进模型。"
+        }
+      ]
+    },
+    "parrot": {
+      "source": "https://arxiv.org/html/2505.11349v3#S1.I1",
+      "locator": "Section 1, Our main contributions are, items 1–3",
+      "authors": "Yuanzhao Zhang and William Gilpin",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseEvidence": "https://openreview.net/forum?id=EUAXc9Hlvm",
+      "licenseNote": "OpenReview submission EUAXc9Hlvm itself (not its reviews) reports CC BY 4.0, ICLR 2026 Poster. Exact wording is read from the corresponding arXiv v3 Introduction.",
+      "items": [
+        {
+          "original": "Introduce context parroting as a simple but effective baseline for zero-shot forecasting of dynamical systems, which can guide the design of more informative benchmarks that cannot be solved by simple repetitions and help identify forecasting strategies beyond parroting",
+          "translation": "将上下文复读引入为动力系统零样本预测的一种简单而有效的基线，为设计无法仅靠简单重复解决、信息量更高的基准提供指导，并帮助识别超越复读的预测策略。"
+        },
+        {
+          "original": "Show that context parroting outperforms leading time-series foundation models in predicting chaotic systems and reveal common failure modes of many existing foundation models, which can guide the design of better models in the future",
+          "translation": "表明上下文复读在混沌系统预测中优于领先的时序基础模型，并揭示许多现有基础模型的常见失败模式，为未来设计更好的模型提供指导。"
+        },
+        {
+          "original": "Explain the in-context neural scaling law between forecast accuracy and context length, linking the scaling coefficient to the fractal dimension of the underlying chaotic attractor",
+          "translation": "解释预测精度与上下文长度之间的上下文内神经缩放定律，将缩放系数与底层混沌吸引子的分形维数联系起来。"
+        }
+      ]
+    }
+  }
+}

@@ -51,6 +51,22 @@ test('the first paper replaces the overview and titles identify the papers', () 
   }
 });
 
+test('contribution sections pair source quotations with labeled Chinese translations', () => {
+  const evidence = JSON.parse(readFileSync(resolve(root, 'research/contribution-quotes.json'), 'utf8'));
+  for (const name of ['tdgcn', 'parrot']) {
+    const html = readFileSync(resolve(root, `src/pages/${name}.html`), 'utf8');
+    const section = html.match(/<section class="reading-section" id="contribution">([\s\S]*?)<\/section>/)?.[1];
+    assert.equal((section.match(/class="source-quote"/g) || []).length, 3);
+    assert.equal((section.match(/class="quote-translation"/g) || []).length, 3);
+    assert.doesNotMatch(section, /评价：|class="takeaway"|class="formula"/);
+    assert.match(section, /本站翻译/);
+    assert.match(section, /creativecommons.org/);
+    const originals = [...section.matchAll(/<blockquote class="source-quote"[^>]*>([\s\S]*?)<\/blockquote>/g)].map(m => m[1]);
+    assert.deepEqual(originals, evidence.papers[name].items.map(item => item.original));
+    for (const item of evidence.papers[name].items) assert.ok(section.includes(item.translation));
+  }
+});
+
 test('relative links and assets resolve under a project Pages prefix', () => {
   for (const page of pages) {
     const path = resolve(root, 'dist', page);

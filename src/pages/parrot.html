@@ -30,10 +30,12 @@
       <p class="body-copy">混沌轨迹不严格重复，但会接近历史状态。匹配连续片段可找到相近状态，并借用其后续演化。</p>
     </section>
     <section class="reading-section" id="contribution">
-      <div class="section-heading"><h2>贡献</h2></div>
-      <div class="contribution-grid"><div class="contribution"><h3>建立强基线</h3><p>以低成本检索方法，对照基础模型的零样本预测能力。</p></div><div class="contribution"><h3>识别失败模式</h3><p>部分模型的长程预测收敛到均值，逐渐丢失振荡结构。</p></div><div class="contribution"><h3>解释上下文缩放规律</h3><p>用最近邻距离和吸引子维数，解释历史增长带来的误差下降。</p></div></div>
-      <details class="detail-block"><summary>理论关系</summary><div class="detail-body"><div class="formula">e(L) ∝ L<sup>−1/d<sub>cor</sub></sup></div><p class="formula-note">L：历史长度 · e：一步误差 · d<sub>cor</sub>：吸引子相关维数</p><p>在遍历性与充分采样等假设下，历史越长，最近邻距离越小；维数越高，改善越慢。相关维数不同于查询长度 D。<a href="https://arxiv.org/html/2505.11349v3#S5.SS2">[§5.2]</a></p></div></details>
-      <div class="takeaway"><strong>评价：</strong>价值主要在实证诊断与理论联系。最近邻预测和相似缩放规律已有经典先例；与归纳头的联系是机制类比，不是内部电路的因果证明。</div>
+      <div class="section-heading"><h2>贡献原文与翻译</h2></div>
+      <p class="contribution-note">引言中的三条贡献，按原文顺序列出。</p>
+      <div class="quote-pair"><span class="quote-label">原文 1</span><blockquote class="source-quote" lang="en" cite="https://arxiv.org/html/2505.11349v3#S1.I1">Introduce context parroting as a simple but effective baseline for zero-shot forecasting of dynamical systems, which can guide the design of more informative benchmarks that cannot be solved by simple repetitions and help identify forecasting strategies beyond parroting</blockquote><p class="quote-translation"><span class="quote-label">中文翻译</span>将上下文复读引入为动力系统零样本预测的一种简单而有效的基线，为设计无法仅靠简单重复解决、信息量更高的基准提供指导，并帮助识别超越复读的预测策略。</p></div>
+      <div class="quote-pair"><span class="quote-label">原文 2</span><blockquote class="source-quote" lang="en" cite="https://arxiv.org/html/2505.11349v3#S1.I1">Show that context parroting outperforms leading time-series foundation models in predicting chaotic systems and reveal common failure modes of many existing foundation models, which can guide the design of better models in the future</blockquote><p class="quote-translation"><span class="quote-label">中文翻译</span>表明上下文复读在混沌系统预测中优于领先的时序基础模型，并揭示许多现有基础模型的常见失败模式，为未来设计更好的模型提供指导。</p></div>
+      <div class="quote-pair"><span class="quote-label">原文 3</span><blockquote class="source-quote" lang="en" cite="https://arxiv.org/html/2505.11349v3#S1.I1">Explain the in-context neural scaling law between forecast accuracy and context length, linking the scaling coefficient to the fractal dimension of the underlying chaotic attractor</blockquote><p class="quote-translation"><span class="quote-label">中文翻译</span>解释预测精度与上下文长度之间的上下文内神经缩放定律，将缩放系数与底层混沌吸引子的分形维数联系起来。</p></div>
+      <p class="quote-attribution">来源：<a href="https://arxiv.org/html/2505.11349v3#S1.I1" target="_blank" rel="noopener noreferrer">§1 · Contributions</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://openreview.net/forum?id=EUAXc9Hlvm" target="_blank" rel="noopener noreferrer">OpenReview 许可记录</a>。中文为本站翻译。</p>
     </section>
     <section class="reading-section" id="results">
       <div class="section-heading"><h2>实验与局限</h2></div>

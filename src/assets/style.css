@@ -5,6 +5,12 @@
 @media(prefers-reduced-motion:no-preference){.hero{animation:appear .5s ease-out}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .svg-mobile-label{display:none}
+.contribution-note,.quote-attribution{font-size:11px;color:var(--muted)}
+.quote-pair{padding:20px 0;border-bottom:1px solid var(--line)}
+.quote-label{display:block;font-size:11px;font-weight:600;color:var(--primary);margin-bottom:7px}
+.source-quote{margin:0 0 16px;padding-left:15px;border-left:2px solid var(--line);font-size:14px;line-height:1.8;color:var(--ink)}
+.quote-translation{font-size:14px;line-height:1.9;margin:0}
+.quote-attribution{margin-top:16px}
 .hero{padding-top:42px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .hero h1{font-size:clamp(24px,3vw,40px);line-height:1.35;color:var(--primary);max-width:1080px;letter-spacing:-.015em;overflow-wrap:anywhere}
 .hero p.lede{margin-top:16px;font-size:15px}

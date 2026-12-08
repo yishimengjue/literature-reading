@@ -39,9 +39,9 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.mjs':
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name} overflow: ${target}`);
         assert.equal(await page.locator('main').innerText().then(t => t.includes('{{')), false);
         await page.screenshot({ path: path.join(screenshotDir, `${name}-${path.basename(target, '.html')}.png`), fullPage: true });
-        if (target.includes('parroting')) {
-          await page.getByText('理论关系', { exact: true }).click();
-          assert.ok(await page.locator('.formula').isVisible());
+        if (!target.includes('charging-horizons')) {
+          assert.equal(await page.locator('#contribution .source-quote').count(), 3);
+          assert.equal(await page.locator('#contribution .quote-translation').count(), 3);
         }
       }
       const records = JSON.parse(fs.readFileSync(path.join(root, 'charging-evidence.json'), 'utf8'));
