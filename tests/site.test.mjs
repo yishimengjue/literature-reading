@@ -6,6 +6,34 @@ import { resolve, dirname } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const pages = ['index.html', 'papers/tdgcn.html', 'papers/context-parroting.html', 'charging-horizons.html'];
 
+test('worked examples are labeled and show concrete input-to-output steps', async () => {
+  const path = resolve(root, 'scripts/examples.mjs');
+  assert.ok(existsSync(path), 'Missing worked examples');
+  const { createParrotExample } = await import(path);
+  const example = createParrotExample(4);
+  assert.equal(example.context.length, 18);
+  assert.equal(example.candidates.length, 13);
+  assert.deepEqual(example.query, [2.1, 5, 3.1]);
+  assert.equal(example.winner.end, 3);
+  assert.deepEqual(example.forecast, [4, 6, 5, 7]);
+  const extended = createParrotExample(18);
+  assert.deepEqual(extended.forecast.slice(0, 15), example.context.slice(3));
+  assert.deepEqual(extended.forecast.slice(15), [4, 6, 5]);
+  assert.throws(() => createParrotExample(0));
+  for (const page of ['index.html', 'papers/context-parroting.html']) {
+    const html = readFileSync(resolve(root, 'dist', page), 'utf8');
+    assert.match(html, /id="example"/);
+    assert.match(html, /教学示例/);
+    assert.match(html, /非论文实验数据/);
+    assert.match(html, /href="#example"/);
+  }
+  const traffic = readFileSync(resolve(root, 'dist/index.html'), 'utf8');
+  assert.match(traffic, /08:15/);
+  assert.match(traffic, /08:30/);
+  assert.match(traffic, /09:00/);
+  assert.match(traffic, /具体数值需由训练后的模型计算/);
+});
+
 test('paper frameworks show methods, outputs, evaluation and evidence boundaries', async () => {
   const modulePath = resolve(root, 'scripts/frameworks.mjs');
   assert.ok(existsSync(modulePath), 'Missing detailed framework renderer');

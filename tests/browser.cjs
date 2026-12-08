@@ -40,6 +40,28 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.mjs':
         assert.equal(await page.locator('main').innerText().then(t => t.includes('{{')), false);
         await page.screenshot({ path: path.join(screenshotDir, `${name}-${path.basename(target, '.html')}.png`), fullPage: true });
         if (!target.includes('charging-horizons')) {
+          assert.equal(await page.locator('#example').count(), 1);
+          assert.match(await page.locator('#example').innerText(), /教学示例 · 非论文实验数据/);
+          await page.locator('.framework-figure a[href="#example"]').click();
+          const anchorBounds = await page.evaluate(() => ({
+            headingTop: document.querySelector('#example h2').getBoundingClientRect().top,
+            headerBottom: document.querySelector('.site-header').getBoundingClientRect().bottom,
+          }));
+          assert.ok(anchorBounds.headingTop >= anchorBounds.headerBottom, `${name} example heading hidden by header: ${target}`);
+          await page.locator('#example').screenshot({
+            path: path.join(screenshotDir, `${name}-${path.basename(target, '.html')}-example.png`),
+            style: '.site-header { visibility: hidden !important; }',
+          });
+          if (target.includes('parroting')) {
+            assert.equal(await page.locator('.sample-point').count(), 18);
+            assert.equal(await page.locator('.sample-match').count(), 3);
+            assert.equal(await page.locator('.sample-copy').count(), 4);
+            assert.equal(await page.locator('.sample-query').count(), 3);
+            assert.equal(await page.locator('.example-output strong').innerText(), '[4, 6, 5, 7]');
+            await page.getByText('预测18点时的循环复制', { exact: true }).click();
+            assert.ok(await page.locator('.numeric-array').isVisible());
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+          }
           assert.equal(await page.locator('#contribution .source-quote').count(), 3);
           assert.equal(await page.locator('#contribution .quote-translation').count(), 3);
           assert.equal(await page.locator('.paper-framework .paper-map').count(), 1);

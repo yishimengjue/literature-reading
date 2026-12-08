@@ -40,3 +40,11 @@ Date: 2026-12-08
 - T-DGCN map includes known input information, temporal/spatial modeling roles, horizons, datasets and reported errors. Internal architecture and training details remain explicitly unverified.
 - Ten unit/structure tests pass. Browser tests additionally measure every SVG text bounding box against the canvas and its node card, and request the standalone SVG URLs.
 - Independent review checked diagram facts, example arithmetic and both desktop captures; no actionable findings were reported.
+
+## Worked Examples Revision
+
+- Added a hypothetical three-road traffic scenario with temporal, spatial and periodic information and explicit 15/30/60-minute endpoints. No model predictions or internal graph weights are invented.
+- Added an executable Parroting example with 18 historical points, 13 candidates, computed distances, a four-point forecast and an expandable 18-point repeat case.
+- Both examples are labeled as teaching data, not paper experiment data.
+- All 11 unit/structure tests pass. Desktop and mobile browser checks pass, including example anchors below the sticky header, history highlighting, output values and repeat-case expansion.
+- Inspected desktop traffic and mobile Parroting example screenshots. Element screenshots hide the sticky header only during capture; anchor tests use the unchanged page.

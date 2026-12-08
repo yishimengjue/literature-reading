@@ -162,6 +162,6 @@ export function frameworkSection(id, prefix) {
   const source = id === 'parrot' ? 'https://arxiv.org/html/2505.11349v3#S3' : 'https://api.crossref.org/works/10.1049/itr2.70111';
   return `<section class="paper-framework" id="framework" aria-label="${name}论文框架">
     <div class="framework-heading"><h2>论文框架</h2><a class="framework-open" href="${prefix}assets/diagrams/${id}.svg" target="_blank" rel="noopener noreferrer">打开完整图 ↗</a></div>
-    <figure class="framework-figure"><div class="framework-viewport" role="region" aria-label="${name}完整框架图，可横向滚动" tabindex="0">${graph.svg}</div><figcaption><span>小屏可横向滚动，完整图支持浏览器缩放。</span><a href="${source}" target="_blank" rel="noopener noreferrer">原文依据 ↗</a></figcaption></figure>
+    <figure class="framework-figure"><div class="framework-viewport" role="region" aria-label="${name}完整框架图，可横向滚动" tabindex="0">${graph.svg}</div><figcaption><span>小屏可横向滚动，完整图支持浏览器缩放。</span><span><a href="#example">具体示例 ↓</a> · <a href="${source}" target="_blank" rel="noopener noreferrer">原文依据 ↗</a></span></figcaption></figure>
   </section>`;
 }

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { buildFramework, frameworkSection } from './frameworks.mjs';
+import { workedExampleSection } from './examples.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const out = resolve(root, 'dist');
@@ -44,7 +45,8 @@ for (const [id, path] of outputs) {
   const prefix = path.includes('/') ? '../' : './';
   let content = read(`src/pages/${id}.html`).replaceAll('{{ROOT}}', prefix)
     .replace('{{PAPER_ROWS}}', tableRows()).replaceAll('{{PAPER_COUNT}}', String(rows.length))
-    .replace('{{FRAMEWORK}}', id === 'charging' ? '' : frameworkSection(id, prefix));
+    .replace('{{FRAMEWORK}}', id === 'charging' ? '' : frameworkSection(id, prefix))
+    .replace('{{WORKED_EXAMPLE}}', workedExampleSection(id));
   const nav = links.map(([key, href, label]) => `<a href="${prefix}${href}"${key === id ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const html = `<!doctype html>
 <html lang="zh-CN">
