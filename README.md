@@ -32,6 +32,7 @@ python3 -m http.server 4173 --directory dist
 - `content/charging.json`：发布表格使用的精选证据条目。
 - `research/`：原始检索记录和交叉核验；检索到不代表入选，以content为准。
 - `scripts/build.mjs`：静态生成。
+- `scripts/frameworks.mjs`：原生SVG论文框架图，采用分组与带标签连线；区分方法流程、匹配示例、实验验证及证据范围。
 - `tests/`：结构、证据完整性、时间换算、链接及浏览器行为测试。
 
 浏览器测试使用Playwright。通过环境变量 `PLAYWRIGHT_MODULE` 指定可用的模块路径，`CHROME_PATH` 指定可用Chrome可执行文件，再运行 `node tests/browser.cjs`。也可在已安装Playwright及其浏览器的环境直接运行。设置 `SITE_URL` 可复核已发布站点。
@@ -39,3 +40,5 @@ python3 -m http.server 4173 --directory dist
 ## 来源与使用
 
 内容核验日期：2026-12-08。仅保存必要短摘录和自行撰写的解读，不重新分发出版商全文。论文著作权归原作者/出版商，链接直达出版商或作者公开稿。
+
+框架图在构建时生成到 `dist/assets/diagrams/`，无需Archify运行时。页面内完整嵌入，也可单独打开SVG；手机支持图内横向滚动。图中数值示例明确标注为算法说明，不是实验数据。T-DGCN图仅展示摘要支持的研究关系，不假定内部模块先后或融合方法。

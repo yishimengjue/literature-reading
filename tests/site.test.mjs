@@ -6,6 +6,40 @@ import { resolve, dirname } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const pages = ['index.html', 'papers/tdgcn.html', 'papers/context-parroting.html', 'charging-horizons.html'];
 
+test('paper frameworks show methods, outputs, evaluation and evidence boundaries', async () => {
+  const modulePath = resolve(root, 'scripts/frameworks.mjs');
+  assert.ok(existsSync(modulePath), 'Missing detailed framework renderer');
+  const { buildFramework, euclidean } = await import(modulePath);
+  assert.ok(Math.abs(euclidean([2.1, 5, 3.1], [2, 5, 3]) - Math.sqrt(0.02)) < 1e-10);
+  for (const id of ['parrot', 'tdgcn']) {
+    const graph = buildFramework(id);
+    assert.match(graph.svg, /role="img"/);
+    assert.match(graph.svg, /<title/);
+    assert.match(graph.svg, /实验验证/);
+    assert.match(graph.svg, /预测输出/);
+    assert.ok(graph.nodes.length >= 8);
+    for (const node of graph.nodes) {
+      assert.ok(node.x >= 0 && node.y >= 0);
+      assert.ok(node.x + node.w <= graph.width && node.y + node.h <= graph.height, node.id);
+    }
+    assert.ok(existsSync(resolve(root, `dist/assets/diagrams/${id}.svg`)));
+  }
+  const parrot = buildFramework('parrot').svg;
+  for (const term of ['候选片段', '欧氏距离', '最近邻', '循环', '300', '135', 'Chronos', '0.141', '示例']) assert.ok(parrot.includes(term), term);
+  const tdgcn = buildFramework('tdgcn').svg;
+  for (const term of ['Transformer', '动态图卷积', '15 / 30 / 60', 'PeMSD4', 'PeMSD8', '未核实', '12.9%']) assert.ok(tdgcn.includes(term), term);
+});
+
+test('frameworks are full-width, precede detailed text and expose a standalone view', () => {
+  for (const page of ['index.html', 'papers/context-parroting.html']) {
+    const html = readFileSync(resolve(root, 'dist', page), 'utf8');
+    assert.ok(html.includes('class="paper-framework"'));
+    assert.ok(html.indexOf('id="framework"') < html.indexOf('class="article-layout"'));
+    assert.match(html, /class="framework-open"[^>]*href="[^\"]+\.svg"/);
+    assert.match(html, /class="framework-viewport"[^>]*tabindex="0"/);
+  }
+});
+
 test('the site and diagrams use the requested blue-and-white palette', () => {
   const css = readFileSync(resolve(root, 'src/assets/style.css'), 'utf8');
   assert.ok(css.includes('--paper:#ffffff'), 'The page background must be white');

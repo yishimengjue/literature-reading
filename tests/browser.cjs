@@ -42,6 +42,26 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.mjs':
         if (!target.includes('charging-horizons')) {
           assert.equal(await page.locator('#contribution .source-quote').count(), 3);
           assert.equal(await page.locator('#contribution .quote-translation').count(), 3);
+          assert.equal(await page.locator('.paper-framework .paper-map').count(), 1);
+          const overflow = await page.locator('.paper-map').evaluate(svg => {
+            const bounds = svg.viewBox.baseVal;
+            return [...svg.querySelectorAll('text')].flatMap(text => {
+              const box = text.getBBox();
+              if (box.x < 0 || box.y < 0 || box.x + box.width > bounds.width || box.y + box.height > bounds.height) return [text.textContent];
+              const node = text.closest('.node');
+              if (!node) return [];
+              const card = node.querySelector('rect');
+              const right = +card.getAttribute('x') + +card.getAttribute('width');
+              const bottom = +card.getAttribute('y') + +card.getAttribute('height');
+              return box.x + box.width > right - 6 || box.y + box.height > bottom - 4 ? [text.textContent] : [];
+            });
+          });
+          assert.deepEqual(overflow, [], `${name} diagram text overflow: ${target}`);
+          await page.locator('.framework-figure').screenshot({ path: path.join(screenshotDir, `${name}-${path.basename(target, '.html')}-framework.png`) });
+          const source = await page.locator('.framework-open').getAttribute('href');
+          const svgResponse = await context.request.get(new URL(source, page.url()).href);
+          assert.equal(svgResponse.status(), 200);
+          assert.match(await svgResponse.text(), /<svg[^>]*class="paper-map"/);
         }
       }
       const records = JSON.parse(fs.readFileSync(path.join(root, 'charging-evidence.json'), 'utf8'));

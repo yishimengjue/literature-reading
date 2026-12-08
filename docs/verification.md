@@ -32,3 +32,11 @@ Date: 2026-12-08
 - The set is purpose-selected and cannot estimate prevalence across the entire literature.
 - Power, interval energy, estimated energy, occupancy and vehicle counts are distinguished.
 - Full publisher papers are not redistributed.
+
+## Detailed Framework Revision
+
+- Replaced the short framework blocks with full-width, standalone-capable native SVG maps.
+- Parroting map includes the query/candidate branch, Euclidean matching, nearest-neighbor selection, copied continuation, repeat/truncate step, 300-step output, evaluation, a computed numerical example and scaling-law conditions.
+- T-DGCN map includes known input information, temporal/spatial modeling roles, horizons, datasets and reported errors. Internal architecture and training details remain explicitly unverified.
+- Ten unit/structure tests pass. Browser tests additionally measure every SVG text bounding box against the canvas and its node card, and request the standalone SVG URLs.
+- Independent review checked diagram facts, example arithmetic and both desktop captures; no actionable findings were reported.

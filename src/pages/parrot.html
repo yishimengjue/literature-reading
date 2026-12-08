@@ -3,31 +3,15 @@
   <p class="lede">检索相似历史片段，复制其后续轨迹，作为无需训练的预测基线。</p>
   <div class="meta-line"><span>Yuanzhao Zhang · William Gilpin</span><span>2025 首发 · 核对 v3（2026-03-29）</span><a href="https://arxiv.org/html/2505.11349v3" target="_blank" rel="noopener noreferrer">论文原文 ↗</a></div>
 </section>
+{{FRAMEWORK}}
 <div class="article-layout">
-  <nav class="toc" aria-label="本文目录"><a href="#idea">核心内容</a><a href="#framework">方法框架</a><a href="#contribution">贡献</a><a href="#results">实验与局限</a><a href="#sources">来源</a></nav>
+  <nav class="toc" aria-label="本文目录"><a href="#framework">论文框架</a><a href="#idea">核心内容</a><a href="#contribution">贡献</a><a href="#results">实验与局限</a><a href="#sources">来源</a></nav>
   <article class="article-content">
     <section class="reading-section" id="idea">
       <div class="section-heading"><h2>核心内容</h2></div>
       <p class="lead-statement"><strong>复制相似历史</strong>在多种动力系统预测中表现很强，说明高分不一定代表模型学到了物理规律。</p>
       <p class="body-copy">任务为零样本预测：只提供历史轨迹，不告知系统方程，也不针对该系统训练。<a class="source-link" href="https://arxiv.org/html/2505.11349v3#S1">[§1]</a></p>
       <div class="quick-facts"><div class="quick-fact"><span class="label">主基准</span><strong>135</strong><span>个低维混沌系统</span></div><div class="quick-fact"><span class="label">主实验预测</span><strong>300 步</strong><span>10个Lyapunov时间，非10天</span></div><div class="quick-fact"><span class="label">训练需求</span><strong>无需</strong><span>仅检索给定历史</span></div></div>
-    </section>
-    <section class="reading-section" id="framework">
-      <div class="section-heading"><h2>方法框架</h2></div>
-      <figure class="diagram" aria-label="上下文复读框架图">
-        <svg class="wave-diagram" viewBox="0 0 740 164" role="img" aria-labelledby="parrot-graph-title">
-          <title id="parrot-graph-title">用末尾查询片段寻找相似历史片段，再复制历史后续作为预测。曲线仅作示意。</title>
-          <rect x="72" y="30" width="92" height="92" fill="#eff6ff"/><rect x="164" y="30" width="112" height="92" fill="#dbeafe"/><rect x="420" y="30" width="92" height="92" fill="#eff6ff"/>
-          <path d="M16 80H720M512 21V128" stroke="#c3d5ed" stroke-width="1" stroke-dasharray="4 4"/>
-          <path d="M16 89L42 68L72 89L89 83L109 45L129 105L145 75L164 82L184 60L204 51L221 97L242 80L260 98L278 79L303 64L332 85L359 49L381 81L400 60L420 90L437 84L457 47L477 104L493 76L512 82" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-          <path d="M512 82L532 60L552 51L569 97L590 80L608 98L626 79" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="5 4"/>
-          <path d="M216 21Q387 -12 569 21" fill="none" stroke="#1d4ed8" stroke-width="1"/>
-          <text class="copy-label" x="350" y="21" fill="#1d4ed8" font-size="10">复制后续</text><g class="svg-desktop-label"><text x="75" y="145" fill="#2563eb" font-size="11">历史相似片段</text><text x="177" y="145" fill="#1d4ed8" font-size="11">它后来的走势</text><text x="425" y="145" fill="#2563eb" font-size="11">当前查询片段</text><text x="542" y="145" fill="#1d4ed8" font-size="11">预测</text></g><g class="svg-mobile-label" fill="#2563eb"><text x="76" y="150">历史</text><text x="183" y="150" fill="#1d4ed8">后续</text><text x="430" y="150">当前</text><text x="548" y="150" fill="#1d4ed8">预测</text></g>
-        </svg>
-        <div class="flow"><div class="flow-node"><span class="node-index">01</span><strong>提取查询</strong><small>取末尾 D 个点</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span class="node-index">02</span><strong>匹配历史</strong><small>按欧氏距离找最近邻片段</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node primary"><span class="node-index">03</span><strong>复制后续</strong><small>长度不足时循环重复</small></div></div>
-        <figcaption>据 Algorithm 1 重绘，曲线为示意。搜索排除末尾附近的 D 个候选片段。<a href="https://arxiv.org/html/2505.11349v3#S3">[§3]</a></figcaption>
-      </figure>
-      <p class="body-copy">混沌轨迹不严格重复，但会接近历史状态。匹配连续片段可找到相近状态，并借用其后续演化。</p>
     </section>
     <section class="reading-section" id="contribution">
       <div class="section-heading"><h2>贡献原文与翻译</h2></div>
