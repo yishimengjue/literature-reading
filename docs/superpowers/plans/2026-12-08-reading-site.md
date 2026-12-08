@@ -19,12 +19,12 @@
 
 ## Tasks
 
-- [ ] Research: verify both supplied papers and at least eight EV-related forecasting papers. Save exact excerpts with source URL and locator in research/*.json.
-- [ ] Tests first: create tests/site.test.mjs using node:test; require four build outputs, accessible page structure, valid internal links, traceable evidence, exact horizon conversions and working filters. Run `node --test tests/site.test.mjs` and confirm failures from missing implementation.
-- [ ] Implement data and build: scripts/build.mjs reads src pages and content/charging.json, writes dist including assets and research evidence. Use relative links compatible with /literature-reading/ project prefix.
-- [ ] Implement UI: shared layout, SVG/HTML framework diagrams, mobile CSS, collapsible evidence, native search and filter controls. Test all four pages at 1440px and 390px with Playwright, including nested project prefix.
-- [ ] Audit content: verify all numbers against research evidence; identify source version, target variables and limits of survey selection. Run `node --test tests/site.test.mjs` and browser checks.
-- [ ] Publish: initialize Git, commit source and evidence, create public repository, push, enable Pages workflow, wait for successful deployment, request the live URL and verify it renders.
+- [x] Research: verified Parroting full text and nine selected EV-related forecasting papers. Wiley full text remains inaccessible; its page explicitly limits itself to publisher-deposited abstract evidence. Exact excerpts and locators saved in research/*.json.
+- [x] Tests first: four tests initially failed because pages, dataset and filter implementation were missing; all pass after implementation. A fifth reduced-motion regression test also followed red-green verification.
+- [x] Implement data and build: scripts/build.mjs reads src pages and content/charging.json, writes dist including assets and selected evidence JSON. Relative links work under the /literature-reading/ project prefix.
+- [x] Implement UI: shared layout, SVG/HTML framework diagrams, mobile CSS, collapsible evidence, native search and filter controls. All four pages tested at 1440px and 390px with Playwright.
+- [x] Audit content: checked numbers against evidence; independently cross-checked six records. Excluded a nominal EV paper whose source is general electricity data. Review found one reduced-motion issue, now fixed and tested.
+- [x] Publish: public repo created, source pushed, Pages workflow succeeded, all four live pages and interactions passed the desktop/mobile browser matrix. Verification record: docs/verification.md.
 
 ## Commands
 

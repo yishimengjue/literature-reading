@@ -1,0 +1,34 @@
+# Verification Record
+
+Date: 2026-12-08
+
+## Published State
+
+- Public repository: https://github.com/yishimengjue/literature-reading
+- Website: https://yishimengjue.github.io/literature-reading/
+- Site source commit: 0abf88bc384af45f88102e152c2b6b82e63b1f51
+- Successful deployment: https://github.com/yishimengjue/literature-reading/actions/runs/48024691533
+- Home URL independently returned HTTP 200 after deployment.
+
+## Tests
+
+`npm test`: 5 passing tests covering reduced-motion handling, four built pages, project-relative links, required evidence fields, horizon arithmetic and filter behavior.
+
+`tests/browser.cjs` was run against both the local project-prefixed server and the live Pages URL:
+
+- All four pages returned HTTP 200 at desktop 1440×1000 and mobile 390×844.
+- Each page had one primary heading and one active navigation item.
+- No page-wide horizontal overflow or JavaScript page errors.
+- Multi-horizon filtering, case-insensitive search, empty state, reset, and expandable evidence worked.
+- Reduced-motion mode disabled smooth scrolling.
+- All nine records remained readable without JavaScript.
+- Desktop and mobile full-page screenshots were visually inspected; local screenshots are ignored by Git.
+
+## Evidence Boundaries
+
+- T-DGCN remains an abstract-level reading, not a verified full-text architecture review. Its prominent notice and graph caption disclose this.
+- Context Parroting was checked against arXiv v3; no new model experiments were run.
+- Nine selected EV and related-demand papers have full-text horizon evidence. Original retrieval records include excluded candidates; content/charging.json is the published selection.
+- The set is purpose-selected and cannot estimate prevalence across the entire literature.
+- Power, interval energy, estimated energy, occupancy and vehicle counts are distinguished.
+- Full publisher papers are not redistributed.
