@@ -1,0 +1,17 @@
+{
+  "title": "Context parroting: A simple but tough-to-beat baseline for foundation models in scientific machine learning",
+  "authors": ["Yuanzhao Zhang", "William Gilpin"],
+  "source": "https://arxiv.org/html/2505.11349v3",
+  "version": "v3, 2026-03-29 (first submitted 2025)",
+  "retrieved_at": "2026-12-08",
+  "full_text_verified": true,
+  "evidence": [
+    {"claim": "Algorithm retrieves a nearest context motif and repeats its following sequence", "locator": "Section 3, Algorithm 1", "quote": "For whatever context sequence that most closely matches the query, the subsequent tokens in the context are copied and used as the forecast."},
+    {"claim": "135 systems, main forecast 300 steps or ten Lyapunov times", "locator": "Section 4, Pipelines", "quote": "The model's task is to predict the next 300 data points (equivalent to 10 Lyapunov times) solely based on the context."},
+    {"claim": "Short-context exception", "locator": "Section 5.1, Figure 4", "quote": "Interestingly, Chronos outperforms context parroting on short contexts, indicating that it employs additional zero-shot learning strategies beyond parroting."},
+    {"claim": "Geometric scaling exponent", "locator": "Section 5.2, Figure 5", "quote": "the expected distance between a sample point and its nearest neighbor decreases with context length (i.e., the sample size) as L^{-1/d_cor}", "note": "Equation transcribed in plain text; under ergodicity and sufficient-sampling assumptions."},
+    {"claim": "Expanded tasks are not all won by parroting", "locator": "Section 5.3, Tables 1-3", "quote": "Parroting is the only model that ranks in the top three for all tasks and all metrics."},
+    {"claim": "Classical precursor to scaling law", "locator": "Section 5.2", "quote": "A similar scaling law has been derived for the Farmer-Sidorowich forecasting method from the nonlinear dynamics community (Farmer & Sidorowich, 1987)."},
+    {"claim": "Scope is baseline, not wholesale replacement", "locator": "Section 6", "quote": "Finally, we want to emphasize that we are not proposing to replace time-series foundation models with context parroting."}
+  ]
+}

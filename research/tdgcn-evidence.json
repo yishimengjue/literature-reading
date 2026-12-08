@@ -1,0 +1,95 @@
+{
+  "paper_id": "tdgcn",
+  "title": "Traffic Flow Prediction Model Based on Transformer and Dynamic Graph Convolutional Networks",
+  "doi": "10.1049/itr2.70111",
+  "authors": ["Peiyu Li", "Zhao Tian", "Chong Shang", "Yaning Zhu", "Honghui Dong", "Yusong Lin"],
+  "journal": "IET Intelligent Transport Systems",
+  "online_publication_date": "2025-11-13",
+  "retrieved_at": "2026-12-08",
+  "full_text_verified": false,
+  "evidence_level": "publisher-deposited abstract and bibliographic metadata; not full text",
+  "canonical_url": "https://doi.org/10.1049/itr2.70111",
+  "sources": [
+    {
+      "id": "tdgcn-crossref",
+      "source": "Crossref record deposited by Wiley/IET",
+      "url": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "status": "retrieved",
+      "locator": "message.abstract; message.published-online; message.author"
+    },
+    {
+      "id": "tdgcn-openalex",
+      "source": "OpenAlex bibliographic record W4416162841",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1049/itr2.70111",
+      "status": "retrieved",
+      "locator": "title; primary_location; open_access; abstract_inverted_index",
+      "note": "Metadata corroboration only, not an independent experimental source. OpenAlex publication_date uses issue date 2025-01-01; prefer publisher's explicit online date 2025-11-13."
+    }
+  ],
+  "claims": [
+    {
+      "id": "tdgcn-task",
+      "claim": "研究对象是交通流预测，不是电动汽车充电负荷预测。",
+      "source": "tdgcn-crossref",
+      "quote": "Traffic Flow Prediction Model Based on Transformer and Dynamic Graph Convolutional Networks",
+      "locator": "message.title[0]",
+      "url": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "confidence": 1.0
+    },
+    {
+      "id": "tdgcn-input",
+      "claim": "作者强调结合历史周期特征和实时动态变化。",
+      "source": "tdgcn-crossref",
+      "quote": "integrating historical periodic features and real-time dynamic variations",
+      "locator": "message.abstract, sentence 3 (hyphen normalized)",
+      "url": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "confidence": 0.99
+    },
+    {
+      "id": "tdgcn-temporal-spatial",
+      "claim": "Transformer自注意力用于捕获时间依赖，动态图卷积用于提取空间特征。",
+      "source": "tdgcn-crossref",
+      "quote": "T-DGCN employs the self-attention mechanism of Transformer to capture temporal dependencies and combines dynamic graph convolutional networks to extract spatial features",
+      "locator": "message.abstract, sentence 4 (hyphen normalized)",
+      "url": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "confidence": 0.99
+    },
+    {
+      "id": "tdgcn-data",
+      "claim": "在加利福尼亚真实高速公路数据集PeMSD4和PeMSD8上实验。",
+      "source": "tdgcn-crossref",
+      "quote": "Experiments on the real highway datasets from California (PeMSD4 and PeMSD8)",
+      "locator": "message.abstract, sentence 5",
+      "url": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "confidence": 1.0
+    },
+    {
+      "id": "tdgcn-horizons-results",
+      "claim": "摘要报告15、30、60分钟预测；PeMSD4平均MAE/RMSE降幅12.9%/5.2%，PeMSD8为8.8%/5.7%。具体比较基准尚未核实。",
+      "source": "tdgcn-crossref",
+      "quote": "On the PeMSD4 dataset, it reduces the MAE and RMSE by an average of 12.9% and 5.2% across the 15 min, 30 min, and 60 min prediction horizons, respectively. On the PeMSD8 dataset, it reduces the MAE and RMSE results by approximately 8.8% and 5.7% on average, respectively.",
+      "locator": "message.abstract, final two sentences",
+      "url": "https://api.crossref.org/works/10.1049/itr2.70111",
+      "confidence": 1.0,
+      "qualification": "仅可标注为作者摘要报告值；不得声称已逐表重算或已确定对照模型。"
+    }
+  ],
+  "not_verified": [
+    "历史窗口长度、具体日/周片段选取规则及拼接方式",
+    "数据实际采样间隔及预测步数",
+    "Transformer和动态图卷积模块的精确先后顺序、层数及融合算子",
+    "动态图的具体构建公式",
+    "训练验证测试划分、超参数和消融结果",
+    "各预测长度的逐项指标及百分比的具体比较基准"
+  ],
+  "access_log": [
+    {"url": "https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/itr2.70111", "result": "HTTP 403; browser displays security verification"},
+    {"url": "https://ietresearch.onlinelibrary.wiley.com/doi/pdf/10.1049/itr2.70111", "result": "HTTP 403"},
+    {"url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1049/itr2.70111", "result": "HTTP 403"},
+    {"url": "https://ietresearch.onlinelibrary.wiley.com/doi/full-xml/10.1049/itr2.70111", "result": "HTTP 403"},
+    {"url": "https://digital-library.theiet.org/doi/abs/10.1049/itr2.70111", "result": "Browser displays security verification"},
+    {"url": "https://www.researchgate.net/publication/397573559_Traffic_Flow_Prediction_Model_Based_on_Transformer_and_Dynamic_Graph_Convolutional_Networks", "result": "Browser displays security check required"},
+    {"url": "https://content.openalex.org/works/W4416162841.grobid-xml", "result": "HTTP 429"},
+    {"url": "https://r.jina.ai/https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/itr2.70111", "result": "Connection timed out; no article text received"}
+  ]
+}

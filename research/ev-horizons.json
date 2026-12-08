@@ -1,0 +1,191 @@
+[
+  {
+    "id": "ev-huttel-2021",
+    "title": "Deep Spatio-Temporal Forecasting of Electrical Vehicle Charging Demand",
+    "authors": "Frederik Boe Hüttel, Inon Peled, Filipe Rodrigues, Francisco C. Pereira",
+    "year": 2021,
+    "publication": "Tackling Climate Change with Machine Learning Workshop at ICML 2021; arXiv:2106.10940v1",
+    "url": "https://arxiv.org/abs/2106.10940",
+    "fulltext_url": "https://arxiv.org/pdf/2106.10940v1",
+    "target": "Palo Alto充电站每日充电能量（kWh），并汇总到全系统",
+    "target_type": "energy",
+    "sampling_interval": "1天（将充电会话能量聚合为每日总量）",
+    "history_window": "预测1天、7天时输入过去30天；预测30天时输入过去120天",
+    "forecast_steps": "1、7、30步",
+    "forecast_horizon": "1、7、30天",
+    "horizon_days": [1, 7, 30],
+    "method": "用地理距离构图的T-GCN，将GCN空间关系与LSTM时间依赖结合",
+    "evidence_level": "全文已核实",
+    "evidence": [
+      {
+        "claim": "该任务预测每日能量而非日内细粒度功率曲线",
+        "quote": "We focus on using purely the energy consumption (kWh) for a transaction ... The consumption is aggregated into a daily energy demand for each of the stations in Palo Alto.",
+        "locator": "PDF第3页，第4节Data",
+        "url": "https://arxiv.org/pdf/2106.10940v1#page=3"
+      },
+      {
+        "claim": "预测窗口1、7、30天；历史窗口30或120天",
+        "quote": "The models are tested on three different forecasts horizons; 1 day, 7 day and 30 day. ... Models for the 1 and 7 day forecasts are trained using the last 30 days. For the 30 days forecast, the models use the last 120 days.",
+        "locator": "PDF第3页，第5节Experiments；第4页表1",
+        "url": "https://arxiv.org/pdf/2106.10940v1#page=3"
+      }
+    ],
+    "caveat": "30天预测对应30个每日能量值，不是未来30天的15分钟负荷曲线；文中2012—2019训练期与30/120天输入窗是不同概念。",
+    "confidence": 0.99,
+    "retrieved_at": "2026-12-08"
+  },
+  {
+    "id": "ev-mstem-2024",
+    "title": "Multiscale Spatio-Temporal Enhanced Short-term Load Forecasting of Electric Vehicle Charging Stations",
+    "authors": "Zongbao Zhang, Jiao Hao, Wenmeng Zhao, Yan Liu, Yaohui Huang, Xinhang Luo",
+    "year": 2024,
+    "publication": "2024 Asia Energy and Electrical Engineering Symposium (AEEES); arXiv:2405.19053v1",
+    "doi": "10.1109/AEEES61147.2024.10544962",
+    "url": "https://doi.org/10.1109/AEEES61147.2024.10544962",
+    "fulltext_url": "https://arxiv.org/html/2405.19053v1",
+    "target": "英国Perth充电站的每小时平均充电负荷；快充与慢充分开评估",
+    "target_type": "power",
+    "sampling_interval": "1小时",
+    "history_window": "用τ表示历史长度；核对的实验设置未明确给出固定τ数值",
+    "forecast_steps": "6、12、24步",
+    "forecast_horizon": "6、12、24小时（最长1天）",
+    "horizon_days": [0.25, 0.5, 1],
+    "method": "MSTEM：多尺度时间采样、站间图结构学习与近期负荷信息融合",
+    "evidence_level": "全文已核实",
+    "evidence": [
+      {
+        "claim": "数据粒度是小时平均负荷",
+        "quote": "To meet the requirements of load forecasting, the original dataset is transformed into an hourly resolution time series, representing the average charging load per hour.",
+        "locator": "III-A1 Datasets",
+        "url": "https://arxiv.org/html/2405.19053v1#S3.SS1.SSS1"
+      },
+      {
+        "claim": "实验预测6、12、24小时",
+        "quote": "These datasets are analyzed over diverse time steps (α): 6 hours, 12 hours, and 24 hours.",
+        "locator": "III-B Accuracy Comparison；表I、II",
+        "url": "https://arxiv.org/html/2405.19053v1#S3.SS2"
+      }
+    ],
+    "caveat": "原始数据是充电会话，由作者处理为平均功率序列；不要将会话级数据误称为原始小时电表读数。",
+    "confidence": 0.99,
+    "retrieved_at": "2026-12-08"
+  },
+  {
+    "id": "ev-stllm-2025",
+    "title": "EV-STLLM: Electric vehicle charging forecasting based on spatio-temporal large language models with multi-frequency and multi-scale information fusion",
+    "authors": "Hang Fan, Yunze Chai, Chenxi Liu, Weican Liu, Zuhan Zhang, Wencai Run, Dunnan Liu",
+    "year": 2025,
+    "publication": "arXiv:2507.09527v1（按所读预印本标注）",
+    "url": "https://arxiv.org/abs/2507.09527",
+    "fulltext_url": "https://arxiv.org/html/2507.09527v1",
+    "target": "深圳UrbanEV的充电量（volume）与占用率（occupancy）双任务",
+    "target_type": "energy-and-occupancy",
+    "sampling_interval": "1小时（原始5分钟数据已聚合）",
+    "history_window": "12步，即12小时",
+    "forecast_steps": "1、3、6、9步",
+    "forecast_horizon": "1、3、6、9小时（最长0.375天）",
+    "horizon_days": [0.0416666667, 0.125, 0.25, 0.375],
+    "method": "多频率分解、模糊信息粒化、ReliefF特征筛选与时空大语言模型融合",
+    "evidence_level": "全文已核实",
+    "evidence": [
+      {
+        "claim": "预测数据是小时粒度；目标为充电量与占用率",
+        "quote": "This pre-processed dataset aggregates the data into a one-hour temporal interval ... Our study focuses on predicting two of the most critical load features: EV charging volume and occupancy.",
+        "locator": "4.1 Data selection",
+        "url": "https://arxiv.org/html/2507.09527v1#S4.SS1"
+      },
+      {
+        "claim": "输入12步，输出1/3/6/9步",
+        "quote": "Look-back window [3, 6, 9, 12*]; Target length 1, 3, 6, 9",
+        "locator": "4.2 Parameter design，表4；星号标记实际采用参数",
+        "url": "https://arxiv.org/html/2507.09527v1#S4.T4"
+      }
+    ],
+    "caveat": "本文虽使用long-sequence/long-term措辞，但实际表4最长目标长度为9小时；占用率不是电力负荷，网页应明确双任务。",
+    "confidence": 0.99,
+    "retrieved_at": "2026-12-08"
+  },
+  {
+    "id": "ev-comparison-2025",
+    "title": "Electric Vehicle Charging Load Forecasting: An Experimental Comparison of Machine Learning Methods",
+    "authors": "Iason Kyriakopoulos, Yannis Theodoridis",
+    "year": 2025,
+    "version_year": 2026,
+    "publication": "arXiv:2512.17257，首发2025；所读v2更新于2026-03-31",
+    "url": "https://arxiv.org/abs/2512.17257",
+    "fulltext_url": "https://arxiv.org/html/2512.17257v2",
+    "target": "Palo Alto、Boulder、Dundee、Perth站点/区域/城市的区间充电能量（kWh）",
+    "target_type": "energy",
+    "sampling_interval": "基础10分钟；另重采样到小时、日粒度",
+    "history_window": "学习模型使用按粒度构造的多滞后特征，未列统一固定输入天数；ARIMA拟合上限分别2048个10分钟点、1536个小时点、730个日点",
+    "forecast_steps": "短期10/20/30分钟；中期2/4/6/8小时；长期1/2/3/4/5天",
+    "forecast_horizon": "10–30分钟、2–8小时、1–5天",
+    "horizon_days": [0.0069444444, 0.0208333333, 0.0833333333, 0.3333333333, 1, 2, 3, 4, 5],
+    "method": "ARIMA、XGBoost、GRU、LSTM、Transformer的统一多时间尺度比较；包含日历与滞后特征",
+    "evidence_level": "全文已核实",
+    "evidence": [
+      {
+        "claim": "目标为区间总充电能量kWh",
+        "quote": "The primary task of this study is to forecast the total energy consumption (in kWh) of EV charging infrastructure over future time intervals.",
+        "locator": "2.1 Problem Definition",
+        "url": "https://arxiv.org/html/2512.17257v2#S2.SS1"
+      },
+      {
+        "claim": "预测时长覆盖分钟、小时与多日",
+        "quote": "Short-term forecasting: 10 up to 30 minutes, in steps of 10 minutes (i.e., 3 steps); Mid-term forecasting: 2 up to 8 hours, in steps of 2 hours (i.e., 4 steps); and Long-term forecasting: 1 up to 5 days, in steps of 1 day (i.e., 5 steps).",
+        "locator": "3.2 Training and Evaluation；表2–4",
+        "url": "https://arxiv.org/html/2512.17257v2#S3.SS2"
+      },
+      {
+        "claim": "基础粒度10分钟，另有小时和日重采样",
+        "quote": "This 10-minute resolution served as the base granularity, from which hourly and daily time series were derived through resampling.",
+        "locator": "3.1 Datasets and Preprocessing",
+        "url": "https://arxiv.org/html/2512.17257v2#S3.SS1"
+      }
+    ],
+    "caveat": "文中小时采样与以2小时递增报告中期预测需区分；表中是多个lead-time，不应一概将2小时称为全部原始数据的采样间隔。5天窗口使用日聚合能量，不是5天高频功率曲线。",
+    "confidence": 0.98,
+    "retrieved_at": "2026-12-08"
+  },
+  {
+    "id": "ev-campus-2025",
+    "title": "LSTM-Based Forecasting and Analysis of EV Charging Demand in a Dense Urban Campus",
+    "authors": "Zak Ressler, Marcus Grijalva, Angelica Marie Ignacio, Melanie Torres, Abelardo Cuadra Rojas, Rohollah Moghadam, Mohammad Rasoul narimani",
+    "year": 2025,
+    "publication": "arXiv:2510.16719v1（按所读预印本标注）",
+    "url": "https://arxiv.org/abs/2510.16719",
+    "fulltext_url": "https://arxiv.org/html/2510.16719v1",
+    "target": "校园EV充电日聚合指标：日平均需求、日最大值、非零充电计数及派生特征",
+    "target_type": "daily-aggregated-indicators",
+    "sampling_interval": "原始15分钟；用于该多日实验的指标聚合到1天",
+    "history_window": "7、14、30、90个日步，与对应预测长度相同",
+    "forecast_steps": "7、14、30、90步",
+    "forecast_horizon": "7、14、30、90天",
+    "horizon_days": [7, 14, 30, 90],
+    "method": "日级多特征提取、相关与频率分析、多输入多输出LSTM；部分实验使用加噪数据扩增",
+    "evidence_level": "全文已核实（实验设定有重要可比性限制）",
+    "evidence": [
+      {
+        "claim": "原始15分钟数据转为日指标",
+        "quote": "Values for the daily signal are extracted from the 15 minute intervals in the raw data",
+        "locator": "IV-B Feature Extraction",
+        "url": "https://arxiv.org/html/2510.16719v1#S4.SS2"
+      },
+      {
+        "claim": "输入与多步预测窗口均设为7、14、30、90天",
+        "quote": "Sequence Length: 7, 14, 30, 90; Prediction Steps: 7, 14, 30, 90",
+        "locator": "表I Optimal Hyperparameters for Different Multi Step Prediction Horizons；表II与图9确认Days Ahead",
+        "url": "https://arxiv.org/html/2510.16719v1#S6.T1"
+      },
+      {
+        "claim": "高精度多日结果涉及合成加噪数据扩增",
+        "quote": "Table III shows the stark contrast in accuracy when 10 years of synthetic data with noise is added to the dataset as opposed to the dataset with only a single year of data points.",
+        "locator": "VI-C Discussion；表II列明With Noise",
+        "url": "https://arxiv.org/html/2510.16719v1#S6.SS3"
+      }
+    ],
+    "caveat": "适合作为长预测窗口的补充例子，不宜作为常见设定或高频真实负荷预测性能的代表。多日结果涉及日级聚合与加噪扩增；表III的“90 Days 1 Day Ahead”是不同的单步任务，不能误读为90天预测。",
+    "confidence": 0.97,
+    "retrieved_at": "2026-12-08"
+  }
+]

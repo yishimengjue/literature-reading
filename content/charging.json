@@ -1,0 +1,110 @@
+[
+  {
+    "id": "ev-diffplf-2024", "year": 2024,
+    "title": "DiffPLF: A conditional diffusion model for probabilistic forecasting of EV charging load",
+    "url": "https://doi.org/10.1016/j.epsr.2024.110723",
+    "method": "条件扩散模型 · 历史负荷 + 天气等条件",
+    "horizon": "主实验 1 天", "steps": "96步；另有1/4/6/12小时实验", "sampling": "15 分钟", "history": "5天（480点）",
+    "target": "站点聚合充电功率曲线", "note": "条件预测：输入包括未来窗口总充电车辆数，部署需另行获得。",
+    "category": "intraday dayahead", "level": "全文核验 · 作者稿",
+    "quote": "We focus on the day-ahead charging demand forecasting, where we predict charging load in the next day based on historical observations of past five days.",
+    "locator": "§V-B；§V-A明确15分钟分辨率。",
+    "evidenceUrl": "https://arxiv.org/html/2402.13548v1#S5.SS2"
+  },
+  {
+    "id": "ev-hierarchical-2025", "year": 2025,
+    "title": "Coherent Hierarchical Probabilistic Forecasting of Electric Vehicle Charging Demand",
+    "url": "https://doi.org/10.1109/TIA.2023.3344544",
+    "method": "层级概率预测 · 站点与总量协调；2025卷期",
+    "horizon": "1 天；扩展 2–4 天", "steps": "24步；敏感性分析48/72/96步", "sampling": "1 小时", "history": "7天（168点）",
+    "target": "站点及总和的小时充电需求", "note": "由会话电量聚合。一周展示曲线不是一次预测7天。",
+    "category": "dayahead multiday", "level": "全文核验 · 作者稿",
+    "quote": "In addition to the aforementioned 24-hour ahead forecasting results, 48-, 72-, and 96-hour ahead forecasting are conducted as sensitivity analysis.",
+    "locator": "§V-F；§V开头给出历史窗7×24。",
+    "evidenceUrl": "https://arxiv.org/html/2411.00337v2#S5.SS6"
+  },
+  {
+    "id": "ev-mqtcn-2024", "year": 2024,
+    "title": "Location based Probabilistic Load Forecasting of EV Charging Sites: Deep Transfer Learning with Multi-Quantile Temporal Convolutional Network",
+    "url": "https://arxiv.org/abs/2409.11862",
+    "method": "MQ-TCN · 时间编码与跨站迁移；预印本",
+    "horizon": "源站 1 / 2 天", "steps": "24/48步；迁移站另测1/4/24小时", "sampling": "1 小时", "history": "源站7/14天；迁移站1/3/7天",
+    "target": "站点小时能量需求序列", "note": "不是瞬时功率；训练数据量与预测窗分开。",
+    "category": "intraday dayahead multiday", "level": "全文核验 · 预印本",
+    "quote": "utilized various lookback periods (336 hours, 168 hours) and forecasting horizons (48 hours, 24 hours)",
+    "locator": "§V-C；§V-E补充迁移站1/4/24步。",
+    "evidenceUrl": "https://arxiv.org/html/2409.11862v1#S5.SS3"
+  },
+  {
+    "id": "ev-mstem-2024", "year": 2024,
+    "title": "Multiscale Spatio-Temporal Enhanced Short-term Load Forecasting of Electric Vehicle Charging Stations",
+    "url": "https://doi.org/10.1109/AEEES61147.2024.10544962",
+    "method": "MSTEM · 多尺度时间采样与站间图结构",
+    "horizon": "6 / 12 / 24 小时", "steps": "6/12/24步（最长1天）", "sampling": "1 小时", "history": "用τ表示，固定值未明确",
+    "target": "每小时平均充电负荷", "note": "充电会话转为小时负荷；快充分开于慢充。",
+    "category": "intraday dayahead", "level": "全文核验 · 作者稿",
+    "quote": "These datasets are analyzed over diverse time steps (α): 6 hours, 12 hours, and 24 hours.",
+    "locator": "§III-B及表I、II；§III-A1说明小时平均负荷。",
+    "evidenceUrl": "https://arxiv.org/html/2405.19053v1#S3.SS2"
+  },
+  {
+    "id": "ev-stllm-2025", "year": 2025,
+    "title": "EV-STLLM: Electric vehicle charging forecasting based on spatio-temporal large language models with multi-frequency and multi-scale information fusion",
+    "url": "https://arxiv.org/abs/2507.09527",
+    "method": "多频率、多尺度特征 + 时空大语言模型；预印本",
+    "horizon": "1 / 3 / 6 / 9 小时", "steps": "1/3/6/9步，不是9天", "sampling": "1 小时", "history": "12小时（12步）",
+    "target": "估算充电能量（kWh）+ 占用率", "note": "相关需求双任务；能量由原数据集估算，占用率不是功率。",
+    "category": "intraday", "level": "全文核验 · 预印本",
+    "quote": "Look-back window [3, 6, 9, 12*]; Target length 1, 3, 6, 9",
+    "locator": "§4.2 表4，*标实际采用值；§4.1明确小时粒度。",
+    "evidenceUrl": "https://arxiv.org/html/2507.09527v1#S4.T4"
+  },
+  {
+    "id": "ev-huttel-2021", "year": 2021,
+    "title": "Deep Spatio-Temporal Forecasting of Electrical Vehicle Charging Demand",
+    "url": "https://arxiv.org/abs/2106.10940",
+    "method": "T-GCN · 站点地理关系 + 时间依赖；研讨会论文",
+    "horizon": "1 / 7 / 30 天", "steps": "1/7/30个日步", "sampling": "1 天", "history": "1/7天任务用30天；30天任务用120天",
+    "target": "站点每日充电能量（kWh）", "note": "30天=30个日总量，不是30天高频功率曲线。",
+    "category": "dayahead multiday", "level": "全文核验 · 作者稿",
+    "quote": "The models are tested on three different forecasts horizons; 1 day, 7 day and 30 day.",
+    "locator": "§5 Experiments，PDF第3页；§4明确日聚合kWh。",
+    "evidenceUrl": "https://arxiv.org/pdf/2106.10940v1#page=3"
+  },
+  {
+    "id": "ev-comparison-2025", "year": 2025,
+    "title": "Electric Vehicle Charging Load Forecasting: An Experimental Comparison of Machine Learning Methods",
+    "url": "https://arxiv.org/abs/2512.17257",
+    "method": "ARIMA至Transformer多尺度比较；所读v2更新于2026",
+    "horizon": "10分钟至5天", "steps": "10/20/30分钟；2/4/6/8小时；1–5天", "sampling": "基础10分钟，另聚合至小时/日", "history": "按尺度设滞后，无统一固定天数",
+    "target": "区间总充电能量（kWh）", "note": "5天任务为日聚合；2小时间隔是报告间距，非统一采样间隔。",
+    "category": "intraday dayahead multiday", "level": "全文核验 · 预印本v2",
+    "quote": "Short-term forecasting: 10 up to 30 minutes, in steps of 10 minutes (i.e., 3 steps); Mid-term forecasting: 2 up to 8 hours, in steps of 2 hours (i.e., 4 steps); and Long-term forecasting: 1 up to 5 days, in steps of 1 day (i.e., 5 steps).",
+    "locator": "§3.2 Training and Evaluation；§2.1定义目标为kWh。",
+    "evidenceUrl": "https://arxiv.org/html/2512.17257v2#S3.SS2"
+  },
+  {
+    "id": "ev-tripchain-2019", "year": 2019,
+    "title": "Load forecasting model and day-ahead operation strategy for city-located EV quick charge stations",
+    "url": "https://doi.org/10.1049/cp.2019.0492",
+    "method": "行程链 + 核密度估计 + 蒙特卡洛模拟",
+    "horizon": "次日 1 天", "steps": "未明确输出步数", "sampling": "未明确", "history": "非固定滑窗；使用出行调查分布",
+    "target": "模拟快充站功率曲线（kW）", "note": "模拟类，不是实测负荷外推；48小时仿真含24小时预热。",
+    "category": "dayahead", "level": "全文核验 · 作者稿",
+    "quote": "Propose a Monte Carlo based charging load forecasting method for quick charging stations with which the charging load curve in the next 24 hours is predicted.",
+    "locator": "Introduction贡献(2)，PDF第2页；§3.2说明预热。",
+    "evidenceUrl": "https://arxiv.org/pdf/1909.00971#page=2"
+  },
+  {
+    "id": "ev-multivar-2025-related", "year": 2025,
+    "title": "Demand Forecasting for Electric Vehicle Charging Stations using Multivariate Time-Series Analysis",
+    "url": "https://doi.org/10.23919/ACC63710.2025.11108003",
+    "method": "LSTM + Attention · 天气、校历等特征；相关计数任务",
+    "horizon": "1 天", "steps": "96步×15分钟=24小时", "sampling": "15 分钟", "history": "24小时（96步）",
+    "target": "正在充电的车辆数量", "note": "不是kW负荷，不纳入纯负荷结论。",
+    "category": "dayahead", "level": "全文核验 · 作者稿",
+    "quote": "Each input sequence consists of 96 steps, corresponding to 24 hours of historical data sampled at 15-minute intervals, while the output sequence predicts the next 96 steps, effectively forecasting the subsequent 24 hours of EV charging demand.",
+    "locator": "§IV-B Data preprocessing；同节明确目标是计数。",
+    "evidenceUrl": "https://arxiv.org/html/2502.16365v1#S4.SS2"
+  }
+]

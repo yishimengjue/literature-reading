@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+
+const root = resolve(import.meta.dirname, '..');
+const pages = ['index.html', 'papers/tdgcn.html', 'papers/context-parroting.html', 'charging-horizons.html'];
+
+test('reduced-motion preference disables smooth anchor scrolling', () => {
+  const css = readFileSync(resolve(root, 'src/assets/style.css'), 'utf8');
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*html\s*\{\s*scroll-behavior:\s*auto/);
+});
+
+test('build produces a home page and three independently readable pages', () => {
+  for (const page of pages) {
+    assert.ok(existsSync(resolve(root, 'dist', page)), `Missing built page: ${page}`);
+    const html = readFileSync(resolve(root, 'dist', page), 'utf8');
+    assert.match(html, /<html lang="zh-CN">/);
+    assert.match(html, /<meta name="viewport"/);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
+    assert.match(html, /<main id="main"/);
+    assert.doesNotMatch(html, /\{\{[A-Z_]+\}\}|TODO|TBD/);
+  }
+});
+
+test('relative links and assets resolve under a project Pages prefix', () => {
+  for (const page of pages) {
+    const path = resolve(root, 'dist', page);
+    assert.ok(existsSync(path));
+    const html = readFileSync(path, 'utf8');
+    for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = match[1];
+      if (/^(https?:|mailto:|data:|#)/.test(target)) continue;
+      assert.ok(!target.startsWith('/'), `Root-absolute link: ${target}`);
+      assert.ok(existsSync(resolve(dirname(path), target.split('#')[0])), `${page}: ${target}`);
+    }
+  }
+});
+
+test('charging papers have unique identities and directly quoted horizon evidence', () => {
+  const path = resolve(root, 'content/charging.json');
+  assert.ok(existsSync(path), 'Missing verified charging paper dataset');
+  const rows = JSON.parse(readFileSync(path, 'utf8'));
+  assert.ok(rows.length >= 8);
+  assert.equal(new Set(rows.map(r => r.id)).size, rows.length);
+  for (const row of rows) {
+    for (const key of ['id', 'title', 'year', 'url', 'target', 'sampling', 'history', 'horizon', 'category', 'quote', 'locator', 'evidenceUrl']) {
+      assert.ok(row[key], `${row.id}: missing ${key}`);
+    }
+    assert.match(row.url, /^https:\/\//);
+    assert.ok(row.quote.length > 20);
+    assert.ok(row.category.split(' ').every(c => ['intraday', 'dayahead', 'multiday'].includes(c)));
+  }
+});
+
+test('horizon conversion and filtering use actual forecast length, not dataset duration', async () => {
+  const path = resolve(root, 'src/assets/filters.mjs');
+  assert.ok(existsSync(path), 'Missing filter implementation');
+  const { horizonHours, matchesPaper } = await import(path);
+  assert.equal(horizonHours(96, 15), 24);
+  assert.equal(horizonHours(24, 60), 24);
+  assert.equal(horizonHours(672, 15), 168);
+  assert.equal(horizonHours(null, 15), null);
+  assert.equal(horizonHours(0, 15), null);
+  assert.equal(horizonHours(1.5, 15), null);
+  assert.equal(matchesPaper({ category: 'dayahead', search: 'LSTM 充电 功率' }, 'dayahead', 'lstm'), true);
+  assert.equal(matchesPaper({ category: 'dayahead', search: 'LSTM 充电 功率' }, 'intraday', ''), false);
+  assert.equal(matchesPaper({ category: 'dayahead', search: 'LSTM 充电 功率' }, 'all', '不存在'), false);
+  assert.equal(matchesPaper({ category: 'intraday dayahead', search: 'DiffPLF' }, 'dayahead', ''), true);
+});

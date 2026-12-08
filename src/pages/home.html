@@ -1,0 +1,42 @@
+<section class="hero home-hero">
+  <div>
+    <div class="eyebrow">FIELD NOTES / FORECASTING</div>
+    <h1>读懂方法，<br>也读懂<em>证据。</em></h1>
+    <p class="lede">两篇论文，两个理解预测的切口。<br>再用真实文献，回答充电负荷究竟预测多久。</p>
+    <div class="meta-line"><span>中文精读</span><span>框架图解</span><span>原文可追溯</span></div>
+  </div>
+  <figure class="hero-art" aria-label="从历史轨迹中寻找模式，再推向未知的预测示意图">
+    <svg viewBox="0 0 480 290" role="img" aria-labelledby="home-art-title">
+      <title id="home-art-title">历史、模式与预测：连接三篇阅读笔记的共同问题</title>
+      <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#b3beaf"/></pattern></defs>
+      <rect x="15" y="25" width="450" height="232" fill="url(#grid)"/>
+      <path d="M30 202H448M318 44V232" stroke="#b5c2b1" stroke-width="1" stroke-dasharray="4 5"/>
+      <rect x="98" y="65" width="68" height="160" fill="#dfe8d9" opacity=".7"/>
+      <rect x="255" y="65" width="63" height="160" fill="#e9d8c6" opacity=".65"/>
+      <path d="M29 162C45 166 48 115 61 120S83 196 98 172S116 67 133 89S147 190 166 164S182 107 198 143S215 199 234 174S263 66 281 91S297 190 318 163" class="art-stroke"/>
+      <path d="M318 163C335 142 343 103 358 134S380 196 398 172S426 72 448 92" fill="none" stroke="#a34d2d" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="M132 53C162 15 254 15 282 53" stroke="#798f79" stroke-width="1" fill="none"/>
+      <circle cx="318" cy="163" r="5" fill="#234a3f"/><text x="38" y="250" class="art-label">HISTORY / 已知历史</text><text x="336" y="250" class="art-label">FORECAST / 未知未来</text>
+      <text x="172" y="25" class="art-label">RECOGNIZE A PATTERN</text>
+    </svg>
+  </figure>
+</section>
+<div class="hero-rule"><span>01—03 / 阅读目录</span><span>不堆术语，不把模型成绩等同于理解</span></div>
+<section class="reading-list" aria-label="阅读目录">
+  <a class="reading-card" href="{{ROOT}}papers/tdgcn.html">
+    <span class="card-number">01</span>
+    <div><h3>交通流预测：把周期历史用起来</h3><p>T-DGCN 如何把历史周期、时间依赖和空间关系放在一起？</p></div>
+    <span class="card-tag">方法理解<br>2025 · 摘要级核验</span><span class="card-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="reading-card" href="{{ROOT}}papers/context-parroting.html">
+    <span class="card-number">02</span>
+    <div><h3>上下文复读：复制，为什么也能赢？</h3><p>一个不需要训练的简单基线，重新审视基础模型的预测能力。</p></div>
+    <span class="card-tag">基线与能力诊断<br>2025 / v3 2026 · 全文核验</span><span class="card-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="reading-card" href="{{ROOT}}charging-horizons.html">
+    <span class="card-number">03</span>
+    <div><h3>充电负荷预测：到底预测几天？</h3><p>{{PAPER_COUNT}} 篇文献逐项对照。先分清目标量与采样间隔，再比较预测窗口。</p></div>
+    <span class="card-tag">问题导向文献检索<br>时长表格 · 原文依据</span><span class="card-arrow" aria-hidden="true">↗</span>
+  </a>
+  <aside class="note-bar"><strong>一条共同主线</strong><p>历史里什么信息值得保留？第一篇用模型融合它，第二篇直接检索它，第三页检查这些方法究竟被要求预测多远。</p></aside>
+</section>

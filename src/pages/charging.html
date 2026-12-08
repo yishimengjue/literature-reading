@@ -1,0 +1,35 @@
+<section class="hero survey-hero">
+  <div class="eyebrow">LITERATURE SCAN / EV CHARGING</div>
+  <h1>预测多久，<br>先别只数<em>天数。</em></h1>
+  <p class="lede">日前 24 小时是多篇论文采用的设置，但不是统一标准。日内、2–4天乃至30天都有实例；先分清预测的是功率曲线，还是每日能量。</p>
+  <div class="meta-line"><span>{{PAPER_COUNT}} 篇逐项核验</span><span>2019–2025 首发 · 含2026修订版</span><a href="#methodology">检索与排除规则 ↓</a></div>
+  <div class="survey-summary"><div><span class="section-kicker">常见可复用设置 / 非领域占比统计</span><strong>日前 24 小时</strong><p>DiffPLF、层级概率预测等采用；多尺度负荷预测也测试24小时。</p></div><div><span class="section-kicker">更长窗口，也有实例</span><strong>2–4 天 / 7–30 天</strong><p>前者见小时需求扩展；后者示例是每日能量，不是高频功率。</p></div><div><span class="section-kicker">首先核对单位</span><strong>kW ≠ kWh ≠ 辆</strong><p>功率、区间电量、车辆数量与占用率，是不同的预测任务。</p></div></div>
+</section>
+<section class="survey-table-section" id="papers">
+  <div class="section-heading"><span class="section-index">01</span><h2>把实验窗口摊开来看</h2></div>
+  <p class="body-copy">点击标题打开文献，点击“查看依据”核对原句。包含模拟与相关需求任务，均单独注明；不将它们混称为实测功率预测。一个论文可出现在多个时长筛选中。</p>
+  <div class="table-toolbar"><div class="filter-group" role="group" aria-label="按预测时长筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="intraday" aria-pressed="false">日内 · &lt;24h</button><button type="button" data-filter="dayahead" aria-pressed="false">24小时</button><button type="button" data-filter="multiday" aria-pressed="false">多日 · &gt;24h</button></div><div class="search-field"><label for="paper-search">查找</label><input id="paper-search" type="search" placeholder="论文、方法或预测对象" autocomplete="off"></div></div>
+  <div class="result-line"><span id="result-count" aria-live="polite">{{PAPER_COUNT}} / {{PAPER_COUNT}} 篇</span><span>手机可左右滑动表格 · “未明确”不等于没有使用</span></div>
+  <div class="table-wrap" role="region" aria-label="充电负荷与相关需求预测文献表，可横向滚动" tabindex="0"><table class="paper-table" data-paper-table><thead><tr><th scope="col">文献 / 方法</th><th scope="col">实际预测窗口</th><th scope="col">粒度 / 历史输入</th><th scope="col">预测对象 / 注意事项</th><th scope="col">原文证据</th></tr></thead><tbody>{{PAPER_ROWS}}</tbody></table></div>
+  <div class="empty-state" id="empty-state" hidden><p>没有符合当前条件的文献。</p><button id="clear-filters" type="button">清除搜索与筛选</button></div>
+  <noscript><p class="body-copy">JavaScript已关闭，全部文献仍可阅读；筛选功能不可用。</p></noscript>
+</section>
+<div class="survey-notes">
+  <section class="reading-section" id="interpretation">
+    <div class="section-heading"><span class="section-index">02</span><h2>四个最容易看错的地方</h2></div>
+    <div class="two-columns"><div class="definition"><h3>96步，不一定是96小时</h3><p>预测时长 = 步数 × 采样间隔。15分钟数据的96步是24小时；小时数据的96步才是4天。</p></div><div class="definition"><h3>用7天，不等于预测7天</h3><p>历史窗是输入，预测窗是输出。例如层级概率预测主实验用过去168小时，预测接下来的24小时。</p></div><div class="definition"><h3>展示一周，不等于一次预测一周</h3><p>它可能是7次日前预测的拼接。层级概率预测文中的一周图正是这种情况。</p></div><div class="definition"><h3>30天，不一定更难</h3><p>预测30个日总电量，与预测30天×96点的功率曲线，分辨率和任务难度不同，不能只比天数。</p></div></div>
+  </section>
+  <section class="reading-section" id="recommendation">
+    <div class="section-heading"><span class="section-index">03</span><h2>如果做特征或历史数据组织</h2></div>
+    <p class="lead-statement">优先选一个<strong>应用需要的预测窗口</strong>，再证明数据组织确实有用。</p>
+    <div class="takeaway"><strong>研究建议，不是文献统计：</strong>若目标是站点日前运行，可用24小时为主任务，按需求增加48/72小时扩展。固定预测模型与可用历史范围，对比连续窗口、日/周滞后和相似历史选择；避免靠更长历史或未来信息获得不公平优势。</div>
+    <p class="body-copy">未来天气只能使用预测发布时可获得的预报；归一化、特征筛选与相似日检索都要遵守时间划分。把预测窗口变长，不会自动使创新更强。</p>
+  </section>
+  <section class="reading-section" id="methodology">
+    <div class="section-heading"><span class="section-index">04</span><h2>这张表如何得到？</h2></div>
+    <p class="body-copy">围绕“EV charging load / demand forecasting”“day-ahead”“forecast horizon”“feature fusion”“multi-step”定向检索，优先读取出版社或作者公开全文。每篇核对预测对象、采样间隔、输入输出窗口，并保留章节定位与短引文。没有足够依据的字段明确标注，不从测试集跨度推算。</p>
+    <details class="detail-block"><summary>样本边界与排除案例</summary><div class="detail-body"><p>这是用于回答预测时长的目的性样本，不是系统综述，不能据此计算“全领域有多少比例预测1天”。期刊、会议、研讨会及预印本分别注明；作者稿可能与最终版本不同。表中列出多个时长，也不意味着它们采用同一训练协议。</p><p><strong>从主表排除：</strong><a href="https://doi.org/10.3390/en16031309" target="_blank" rel="noopener noreferrer">Multi-Feature Data Fusion-Based Load Forecasting…（2023）</a>虽明确写24小时，但其§4与参考文献[50]指向UCI <a href="https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014" target="_blank" rel="noopener noreferrer">ElectricityLoadDiagrams20112014</a>普通客户用电数据；不足以将其当作真实EV站点实验依据。</p><p>另未收录日级校园长预测案例作为主表代表，因为其长程结果涉及加噪合成数据扩增。EV-STLLM 的充电量依据原始 <a href="https://www.nature.com/articles/s41597-025-04874-4" target="_blank" rel="noopener noreferrer">UrbanEV 数据说明</a>标注为估算能量，避免混淆原论文中单位顺序问题。</p></div></details>
+    <details class="detail-block"><summary>查看结构化证据与完整研究记录</summary><div class="detail-body"><p><a href="{{ROOT}}charging-evidence.json" target="_blank" rel="noopener noreferrer">本表结构化数据与原句 ↗</a></p><p><a href="https://github.com/yishimengjue/literature-reading/tree/main/research" target="_blank" rel="noopener noreferrer">仓库 research：作者信息、原文定位、交叉核验及排除说明 ↗</a></p><p>检索与核验日期：2026-12-08。所有“常见”表述仅指本次可核实实例体现出的实践，不主张穷尽所有文献。</p></div></details>
+  </section>
+  <a class="next-reading" href="{{ROOT}}index.html"><span><small>BACK TO INDEX</small>回到文献阅读目录</span><span aria-hidden="true">→</span></a>
+</div>
