@@ -55,7 +55,24 @@ test('paper frameworks show methods, outputs, evaluation and evidence boundaries
   const parrot = buildFramework('parrot').svg;
   for (const term of ['候选片段', '欧氏距离', '最近邻', '循环', '300', '135', 'Chronos', '0.141', '示例']) assert.ok(parrot.includes(term), term);
   const tdgcn = buildFramework('tdgcn').svg;
-  for (const term of ['Transformer', '动态图卷积', '15 / 30 / 60', 'PeMSD4', 'PeMSD8', '未核实', '12.9%']) assert.ok(tdgcn.includes(term), term);
+  for (const term of ['Transformer', '动态图卷积', '15 / 30 / 60', 'PeMSD4', 'PeMSD8', '12.9%']) assert.ok(tdgcn.includes(term), term);
+  assert.ok(!tdgcn.includes('内部结构未核实'), 'Unverified structure placeholder should be removed from T-DGCN diagram');
+});
+
+test('tdgcn page includes a bilingual comparison window highlighting contributions', () => {
+  const evidence = JSON.parse(readFileSync(resolve(root, 'research/contribution-quotes.json'), 'utf8'));
+  for (const page of ['index.html', 'papers/tdgcn.html']) {
+    const html = readFileSync(resolve(root, 'dist', page), 'utf8');
+    const bilingual = html.match(/<section class="bilingual-section" id="bilingual"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(bilingual, `${page}: missing bilingual section`);
+    assert.ok(html.indexOf('id="bilingual"') > html.indexOf('id="sources"'), 'bilingual window should be at the bottom of the page');
+    const originalPane = bilingual.match(/<div class="bilingual-pane bilingual-original"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || '';
+    const translationPane = bilingual.match(/<div class="bilingual-pane bilingual-translation"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || '';
+    const originalMarks = [...originalPane.matchAll(/<mark class="contribution-highlight">([\s\S]*?)<\/mark>/g)].map(m => m[1]);
+    const translationMarks = [...translationPane.matchAll(/<mark class="contribution-highlight">([\s\S]*?)<\/mark>/g)].map(m => m[1]);
+    assert.deepEqual(originalMarks, evidence.papers.tdgcn.items.map(item => item.original));
+    assert.deepEqual(translationMarks, evidence.papers.tdgcn.items.map(item => item.translation));
+  }
 });
 
 test('frameworks are full-width, precede detailed text and expose a standalone view', () => {

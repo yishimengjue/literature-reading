@@ -84,6 +84,14 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.mjs':
           const svgResponse = await context.request.get(new URL(source, page.url()).href);
           assert.equal(svgResponse.status(), 200);
           assert.match(await svgResponse.text(), /<svg[^>]*class="paper-map"/);
+          if (target === 'index.html' || target === 'papers/tdgcn.html') {
+            assert.equal(await page.locator('#bilingual .bilingual-original mark.contribution-highlight').count(), 3);
+            assert.equal(await page.locator('#bilingual .bilingual-translation mark.contribution-highlight').count(), 3);
+            await page.locator('#bilingual').screenshot({
+              path: path.join(screenshotDir, `${name}-${path.basename(target, '.html')}-bilingual.png`),
+              style: '.site-header { visibility: hidden !important; }',
+            });
+          }
         }
       }
       const records = JSON.parse(fs.readFileSync(path.join(root, 'charging-evidence.json'), 'utf8'));

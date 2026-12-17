@@ -6,7 +6,7 @@
 </section>
 {{FRAMEWORK}}
 <div class="article-layout">
-  <nav class="toc" aria-label="本文目录"><a href="#framework">论文框架</a><a href="#idea">核心内容</a><a href="#example">具体示例</a><a href="#contribution">贡献</a><a href="#results">实验结果</a><a href="#sources">来源</a></nav>
+  <nav class="toc" aria-label="本文目录"><a href="#framework">论文框架</a><a href="#idea">核心内容</a><a href="#example">具体示例</a><a href="#contribution">贡献</a><a href="#results">实验结果</a><a href="#sources">来源</a><a href="#bilingual">原文对照</a></nav>
   <article class="article-content">
     <section class="reading-section" id="idea">
       <div class="section-heading"><h2>核心内容</h2></div>
@@ -33,3 +33,24 @@
     </section>
   </article>
 </div>
+<section class="bilingual-section" id="bilingual" aria-label="原文与翻译对照">
+  <div class="bilingual-heading">
+    <h2>原文对照</h2>
+    <span class="bilingual-legend"><mark class="contribution-highlight">高亮部分</mark> 标出贡献点</span>
+  </div>
+  <div class="bilingual-window">
+    <div class="bilingual-pane bilingual-original" lang="en">
+      <div class="bilingual-pane-header"><span>英文原文</span><small>Publisher Abstract</small></div>
+      <div class="bilingual-pane-body">
+        <p>Traffic congestion is a major challenge in urban life, and traffic flow prediction, as a critical task in intelligent transportation management, can effectively alleviate congestion and enhance traffic control efficiency. Although deep learning models have achieved significant progress in traffic flow prediction, most existing studies focus on capturing dynamic spatiotemporal features, with insufficient attention to the pivotal role of historical data's periodic characteristics in forecasting. <mark class="contribution-highlight">To address this, we proposed a Transformer‐based Dynamic Graph Convolutional Network (T‐DGCN), which significantly improves prediction accuracy by integrating historical periodic features and real‐time dynamic variations.</mark> <mark class="contribution-highlight">T‐DGCN employs the self‐attention mechanism of Transformer to capture temporal dependencies and combines dynamic graph convolutional networks to extract spatial features, thereby comprehensively modelling spatiotemporal dynamics.</mark> <mark class="contribution-highlight">Experiments on the real highway datasets from California (PeMSD4 and PeMSD8) show that T‐DGCN outperforms state‐of‐the‐art models across multiple time horizons.</mark> On the PeMSD4 dataset, it reduces the MAE and RMSE by an average of 12.9% and 5.2% across the 15 min, 30 min, and 60 min prediction horizons, respectively. On the PeMSD8 dataset, it reduces the MAE and RMSE results by approximately 8.8% and 5.7% on average, respectively.</p>
+      </div>
+    </div>
+    <div class="bilingual-pane bilingual-translation" lang="zh-CN">
+      <div class="bilingual-pane-header"><span>中文翻译</span><small>本站翻译</small></div>
+      <div class="bilingual-pane-body">
+        <p>交通拥堵是城市生活中的主要挑战，交通流预测作为智能交通管理的关键任务，能够有效缓解拥堵并提升交通控制效率。尽管深度学习模型在交通流预测中取得了显著进展，但大多数现有研究侧重于捕获动态时空特征，对历史数据周期性特征在预测中的关键作用关注不足。<mark class="contribution-highlight">为解决这一问题，我们提出了一种基于 Transformer 的动态图卷积网络（T-DGCN），通过融合历史周期特征和实时动态变化，显著提高预测精度。</mark><mark class="contribution-highlight">T-DGCN 利用 Transformer 的自注意力机制捕获时间依赖，并结合动态图卷积网络提取空间特征，从而全面建模时空动态。</mark><mark class="contribution-highlight">在加利福尼亚真实高速公路数据集（PeMSD4 和 PeMSD8）上的实验表明，T-DGCN 在多个预测时长下优于当前先进模型。</mark>在 PeMSD4 数据集上，其在 15 分钟、30 分钟和 60 分钟预测时长下的 MAE 和 RMSE 平均分别降低了 12.9% 和 5.2%。在 PeMSD8 数据集上，其 MAE 和 RMSE 平均分别降低了约 8.8% 和 5.7%。</p>
+      </div>
+    </div>
+  </div>
+  <p class="quote-attribution">原文来源：<a href="https://api.crossref.org/works/10.1049/itr2.70111" target="_blank" rel="noopener noreferrer">Crossref 出版商摘要</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>。</p>
+</section>
